@@ -404,6 +404,228 @@
             }
         }
 
+
+/* ===== OUR TREATS SECTION ===== */
+
+.treats-section {
+    background-color: #FFFCF7;
+    padding: 85px 0;
+}
+
+/* Section Heading */
+
+.treats-heading {
+    max-width: 650px;
+    margin: 0 auto 35px;
+}
+
+.section-label {
+    color: #B88746;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.treats-heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: #38251B;
+    font-size: 40px;
+    font-weight: 600;
+    margin: 15px 0;
+}
+
+.treats-heading p {
+    color: #88796D;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Category Filters */
+
+.treats-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.filter-btn {
+    background-color: transparent;
+    color: #4A2C24;
+    border: 1px solid #E9DFD1;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: #4A2C24;
+    color: #FFFFFF;
+    border-color: #4A2C24;
+}
+
+/* Product Card */
+
+.treat-card {
+    height: 100%;
+    background-color: #FFFFFF;
+    border: 1px solid #F0E8DE;
+    border-radius: 9px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.treat-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(74, 44, 36, 0.10);
+}
+
+/* Product Image */
+
+.treat-image {
+    height: 230px;
+    position: relative;
+    overflow: hidden;
+}
+
+.treat-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.treat-card:hover .treat-image img {
+    transform: scale(1.06);
+}
+
+/* Product Tag */
+
+.product-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background-color: #EAD8BD;
+    color: #4A2C24;
+    padding: 6px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 3px;
+}
+
+/* Product Details */
+
+.treat-info {
+    padding: 20px 17px;
+}
+
+.product-category {
+    color: #B88746;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.treat-info h5 {
+    color: #38251B;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    margin: 9px 0;
+}
+
+.treat-info p {
+    color: #88796D;
+    font-size: 12px;
+    line-height: 1.7;
+    min-height: 42px;
+}
+
+/* Price and Cart */
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.product-bottom h6 {
+    color: #4A2C24;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.cart-btn {
+    background-color: #4A2C24;
+    color: #FFFFFF;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.cart-btn:hover {
+    background-color: #B88746;
+}
+
+/* View All Button */
+
+.view-treats {
+    margin-top: 45px;
+}
+
+.view-all-btn {
+    display: inline-block;
+    color: #4A2C24;
+    border: 1px solid #4A2C24;
+    padding: 13px 30px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.view-all-btn:hover {
+    background-color: #4A2C24;
+    color: #FFFFFF;
+}
+
+/* Responsive */
+
+@media (max-width: 576px) {
+
+    .treats-section {
+        padding: 60px 0;
+    }
+
+    .treats-heading h2 {
+        font-size: 30px;
+    }
+
+    .treat-image {
+        height: 210px;
+    }
+
+    .treats-filters {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 8px 14px;
+        font-size: 11px;
+    }
+
+}
+
+
     </style>
 
 </head>
@@ -573,6 +795,195 @@
         </div>
 
     </section>
+
+
+<!-- ===== OUR TREATS SECTION ===== -->
+
+<section class="treats-section" id="treats">
+
+    <div class="container">
+
+        <!-- Section Heading -->
+        <div class="treats-heading text-center">
+
+            <span class="section-label">
+                ✦ OUR COLLECTION ✦
+            </span>
+
+            <h2>Discover Our Sweet Treats</h2>
+
+            <p>
+                Explore our delicious collection of freshly baked
+                cakes, cupcakes and handmade desserts.
+            </p>
+
+        </div>
+
+
+        <!-- Category Filters -->
+        <div class="treats-filters">
+
+            <button class="filter-btn active">All Treats</button>
+
+            <button class="filter-btn">Cakes</button>
+
+            <button class="filter-btn">Cupcakes</button>
+
+            <button class="filter-btn">Desserts</button>
+
+            <button class="filter-btn">Cookies</button>
+
+        </div>
+
+
+        <!-- Product Cards -->
+        <div class="row g-4">
+
+            <!-- Product 1 -->
+            <div class="col-lg-3 col-md-6">
+
+                <div class="treat-card">
+
+                    <div class="treat-image">
+                        <img src="images\images.jfif" alt="Chocolate Cake">
+
+                        <span class="product-tag">Bestseller</span>
+                    </div>
+
+                    <div class="treat-info">
+
+                        <span class="product-category">CAKES</span>
+
+                        <h5>Chocolate Delight</h5>
+
+                        <p>
+                            Rich chocolate layers with creamy frosting.
+                        </p>
+
+                        <div class="product-bottom">
+                            <h6>Rs. 2,500</h6>
+
+                            <button class="cart-btn">Add to Cart +</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Product 2 -->
+            <div class="col-lg-3 col-md-6">
+
+                <div class="treat-card">
+
+                    <div class="treat-image">
+                        <img src="images\Strawberry cake.png" alt="Strawberry Cake">
+                    </div>
+
+                    <div class="treat-info">
+
+                        <span class="product-category">CAKES</span>
+
+                        <h5>Strawberry Dream</h5>
+
+                        <p>
+                            Soft vanilla cake with fresh strawberries.
+                        </p>
+
+                        <div class="product-bottom">
+                            <h6>Rs. 2,800</h6>
+
+                            <button class="cart-btn">Add to Cart +</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Product 3 -->
+            <div class="col-lg-3 col-md-6">
+
+                <div class="treat-card">
+
+                    <div class="treat-image">
+                        <img src="images\chocolate cupcake.png" alt="Chocolate Cupcakes">
+                    </div>
+
+                    <div class="treat-info">
+
+                        <span class="product-category">CUPCAKES</span>
+
+                        <h5>Chocolate Cupcakes</h5>
+
+                        <p>
+                            Delicious mini treats with chocolate cream.
+                        </p>
+
+                        <div class="product-bottom">
+                            <h6>Rs. 1,200</h6>
+
+                            <button class="cart-btn">Add to Cart +</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Product 4 -->
+            <div class="col-lg-3 col-md-6">
+
+                <div class="treat-card">
+
+                    <div class="treat-image">
+                        <img src="images\Sweet Dessert Box.jpg" alt="Sweet Dessert">
+                    </div>
+
+                    <div class="treat-info">
+
+                        <span class="product-category">DESSERTS</span>
+
+                        <h5>Sweet Dessert Box</h5>
+
+                        <p>
+                            A delightful collection of sweet treats.
+                        </p>
+
+                        <div class="product-bottom">
+                            <h6>Rs. 1,800</h6>
+
+                            <button class="cart-btn">Add to Cart +</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- View All Button -->
+        <div class="text-center view-treats">
+
+            <a href="#" class="view-all-btn">
+                View All Treats →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
 
     
 
