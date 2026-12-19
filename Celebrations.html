@@ -1,0 +1,2014 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Celebrations | The Cake Story</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* ===== GLOBAL STYLING ===== */
+
+        :root {
+            --cream: #F8F1E7;
+            --light-cream: #FFFCF7;
+            --brown: #4A2C24;
+            --dark-brown: #38251B;
+            --gold: #B88746;
+            --soft-gold: #EAD8BD;
+            --text: #795D50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--light-cream);
+            color: var(--brown);
+            overflow-x: hidden;
+        }
+
+        .section-label {
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-brown);
+            font-size: 40px;
+            font-weight: 600;
+            margin: 15px 0;
+        }
+
+        .section-heading {
+            max-width: 650px;
+            margin: 0 auto 45px;
+        }
+
+        .section-heading p {
+            color: #88796D;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .main-btn,
+        .secondary-btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 13px 26px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .main-btn {
+            background-color: var(--brown);
+            color: white;
+            border: 1px solid var(--brown);
+        }
+
+        .main-btn:hover {
+            background-color: var(--gold);
+            border-color: var(--gold);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .secondary-btn {
+            color: var(--brown);
+            border: 1px solid var(--brown);
+            background: transparent;
+        }
+
+        .secondary-btn:hover {
+            background-color: var(--brown);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+
+        /* ===== PAGE BANNER ===== */
+
+        .page-banner {
+            background: linear-gradient(135deg, #F8F1E7, #F2E4D2);
+            padding: 85px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-banner::before {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border: 1px solid rgba(184, 135, 70, 0.25);
+            border-radius: 50%;
+            top: -110px;
+            left: -70px;
+        }
+
+        .page-banner::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border: 1px solid rgba(184, 135, 70, 0.25);
+            border-radius: 50%;
+            bottom: -90px;
+            right: -50px;
+        }
+
+        .page-banner .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-banner h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-brown);
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 600;
+            margin: 16px 0;
+        }
+
+        .page-banner h1 span {
+            color: var(--gold);
+        }
+
+        .page-banner p {
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 580px;
+            margin: 0 auto 28px;
+        }
+
+        .breadcrumb-text {
+            margin-top: 25px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .breadcrumb-text a {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .breadcrumb-text a:hover {
+            color: var(--gold);
+        }
+
+        .breadcrumb-text i {
+            color: var(--gold);
+            margin: 0 7px;
+            font-size: 9px;
+        }
+
+        .banner-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 13px;
+        }
+
+
+        /* ===== OCCASIONS ===== */
+
+        .occasion-section {
+            padding: 90px 0;
+        }
+
+        .occasion-card {
+            height: 100%;
+            background-color: white;
+            border: 1px solid #F0E8DE;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .occasion-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(74, 44, 36, 0.12);
+        }
+
+        .occasion-image {
+            height: 230px;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--soft-gold);
+        }
+
+        .occasion-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .occasion-card:hover .occasion-image img {
+            transform: scale(1.08);
+        }
+
+        .occasion-icon {
+            position: absolute;
+            bottom: -24px;
+            left: 20px;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background-color: var(--gold);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            border: 4px solid white;
+        }
+
+        .occasion-info {
+            padding: 38px 22px 25px;
+        }
+
+        .occasion-info h5 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-brown);
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .occasion-info p {
+            color: #88796D;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 17px;
+        }
+
+        .occasion-link {
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .occasion-link i {
+            transition: 0.3s;
+            margin-left: 5px;
+        }
+
+        .occasion-link:hover {
+            color: var(--brown);
+        }
+
+        .occasion-link:hover i {
+            margin-left: 10px;
+        }
+
+
+        /* ===== HOW IT WORKS ===== */
+
+        .steps-section {
+            background-color: var(--cream);
+            padding: 90px 0;
+        }
+
+        .step-card {
+            text-align: center;
+            position: relative;
+            padding: 15px;
+        }
+
+        .step-number {
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            background-color: var(--brown);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 0 auto 22px;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(74, 44, 36, 0.18);
+            transition: 0.3s ease;
+        }
+
+        .step-card:hover .step-number {
+            background-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .step-number small {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 27px;
+            height: 27px;
+            border-radius: 50%;
+            background-color: var(--gold);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-card h5 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-brown);
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .step-card p {
+            color: #88796D;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+
+        /* ===== SIZES & FLAVOURS ===== */
+
+        .options-section {
+            padding: 90px 0;
+        }
+
+        .size-card {
+            height: 100%;
+            background-color: white;
+            border: 1px solid #F0E8DE;
+            border-radius: 10px;
+            padding: 35px 25px;
+            text-align: center;
+            position: relative;
+            transition: 0.3s ease;
+        }
+
+        .size-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 25px rgba(74, 44, 36, 0.10);
+        }
+
+        .size-card.popular {
+            border: 2px solid var(--gold);
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: -13px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--gold);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 6px 17px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .size-card i.size-icon {
+            color: var(--gold);
+            font-size: 36px;
+            margin-bottom: 17px;
+        }
+
+        .size-card h5 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-brown);
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .size-card .serves {
+            color: #A58C7D;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .size-card .price {
+            font-family: 'Playfair Display', serif;
+            color: var(--brown);
+            font-size: 28px;
+            font-weight: 700;
+            margin: 16px 0;
+        }
+
+        .size-card .price small {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            color: #A58C7D;
+        }
+
+        .size-card ul {
+            list-style: none;
+            margin-bottom: 25px;
+            text-align: left;
+            padding: 0;
+        }
+
+        .size-card li {
+            color: var(--text);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .size-card li i {
+            color: var(--gold);
+            margin-right: 9px;
+        }
+
+        .flavour-wrap {
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .flavour-wrap h5 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-brown);
+            font-size: 23px;
+            margin-bottom: 22px;
+        }
+
+        .flavour-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .flavour-tag {
+            background-color: var(--cream);
+            color: var(--brown);
+            border: 1px solid var(--soft-gold);
+            padding: 11px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .flavour-tag i {
+            color: var(--gold);
+            margin-right: 7px;
+        }
+
+        .flavour-tag:hover {
+            background-color: var(--brown);
+            color: white;
+            border-color: var(--brown);
+        }
+
+        .flavour-tag:hover i {
+            color: var(--soft-gold);
+        }
+
+
+        /* ===== GALLERY ===== */
+
+        .gallery-section {
+            background-color: var(--cream);
+            padding: 90px 0;
+        }
+
+        .gallery-filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .filter-btn {
+            background-color: transparent;
+            color: var(--brown);
+            border: 1px solid #E0D3C0;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            background-color: var(--brown);
+            color: white;
+            border-color: var(--brown);
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 270px;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: var(--soft-gold);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(56, 37, 27, 0.88), transparent 65%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 18px;
+            opacity: 0;
+            transition: 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h6 {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 17px;
+            margin: 0;
+        }
+
+        .gallery-overlay span {
+            color: var(--soft-gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+
+        /* ===== ORDER FORM ===== */
+
+        .order-section {
+            padding: 90px 0;
+        }
+
+        .order-info p {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 28px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .contact-item i {
+            flex: 0 0 46px;
+            height: 46px;
+            border-radius: 50%;
+            background-color: var(--brown);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: var(--dark-brown);
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .contact-item span {
+            color: var(--text);
+            font-size: 13px;
+        }
+
+        .order-form {
+            background-color: white;
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid #F0E8DE;
+            box-shadow: 0 10px 30px rgba(74, 44, 36, 0.08);
+        }
+
+        .order-form h5 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-brown);
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        .order-form label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--brown);
+            margin-bottom: 7px;
+        }
+
+        .order-form .form-control,
+        .order-form .form-select {
+            border: 1px solid #E9DFD1;
+            border-radius: 5px;
+            padding: 12px 14px;
+            font-size: 13px;
+            margin-bottom: 17px;
+            color: var(--brown);
+            background-color: #FFFCF7;
+        }
+
+        .order-form .form-control:focus,
+        .order-form .form-select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(184, 135, 70, 0.15);
+            background-color: white;
+        }
+
+        .order-form textarea {
+            resize: vertical;
+        }
+
+
+        /* ===== FAQ ===== */
+
+        .faq-section {
+            background-color: var(--cream);
+            padding: 90px 0;
+        }
+
+        .faq-wrap {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-wrap .accordion-item {
+            border: 1px solid #E9DFD1;
+            border-radius: 8px !important;
+            margin-bottom: 14px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .faq-wrap .accordion-button {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--dark-brown);
+            background-color: white;
+            box-shadow: none;
+            padding: 19px 22px;
+        }
+
+        .faq-wrap .accordion-button:not(.collapsed) {
+            background-color: var(--soft-gold);
+            color: var(--dark-brown);
+        }
+
+        .faq-wrap .accordion-button:focus {
+            box-shadow: none;
+        }
+
+        .faq-wrap .accordion-body {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.9;
+            padding: 18px 22px;
+        }
+
+
+        /* ===== CTA ===== */
+
+        .cta-section {
+            background-color: var(--brown);
+            padding: 70px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            color: var(--soft-gold);
+            font-size: 14px;
+            max-width: 520px;
+            margin: 0 auto 28px;
+            line-height: 1.8;
+        }
+
+        .cta-section .main-btn {
+            background-color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .cta-section .main-btn:hover {
+            background-color: white;
+            color: var(--brown);
+            border-color: white;
+        }
+
+
+        /* ===== RESPONSIVE DESIGN ===== */
+
+        @media (max-width: 991px) {
+
+            .order-form {
+                margin-top: 35px;
+            }
+
+            .occasion-image {
+                height: 210px;
+            }
+
+        }
+
+        @media (max-width: 576px) {
+
+            .page-banner {
+                padding: 55px 0;
+            }
+
+            .occasion-section,
+            .steps-section,
+            .options-section,
+            .gallery-section,
+            .order-section,
+            .faq-section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+
+            .occasion-image {
+                height: 220px;
+            }
+
+            .gallery-filters {
+                gap: 8px;
+            }
+
+            .filter-btn {
+                padding: 8px 14px;
+                font-size: 11px;
+            }
+
+            .gallery-item {
+                height: 200px;
+            }
+
+            .gallery-overlay {
+                opacity: 1;
+                padding: 12px;
+            }
+
+            .gallery-overlay h6 {
+                font-size: 14px;
+            }
+
+            .order-form {
+                padding: 25px 18px;
+            }
+
+            .cta-section h2 {
+                font-size: 29px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- ===== PAGE BANNER ===== -->
+
+    <section class="page-banner">
+
+        <div class="container">
+
+            <span class="section-label">✦ CELEBRATIONS ✦</span>
+
+            <h1>
+                Cakes For Every <span>Celebration</span>
+            </h1>
+
+            <p>
+                Birthdays, weddings, anniversaries and every joyful moment in between.
+                Tell us your occasion and we will bake a cake that tells your story.
+            </p>
+
+            <div class="banner-buttons">
+
+                <a href="#order" class="main-btn">
+                    <i class="fa-solid fa-cake-candles me-2"></i>
+                    Plan My Cake
+                </a>
+
+                <a href="#gallery" class="secondary-btn">
+                    See Our Designs
+                </a>
+
+            </div>
+
+            <div class="breadcrumb-text">
+                <a href="index.html">Home</a>
+                <i class="fa-solid fa-chevron-right"></i>
+                Celebrations
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== OCCASIONS ===== -->
+
+    <section class="occasion-section">
+
+        <div class="container">
+
+            <div class="section-heading text-center">
+
+                <span class="section-label">✦ OCCASIONS ✦</span>
+
+                <h2 class="section-title">
+                    Whatever You're Celebrating
+                </h2>
+
+                <p>
+                    Choose your occasion and let us handle the sweetest part of the day.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Birthday -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="occasion-card">
+
+                        <div class="occasion-image">
+                            <img src="images/birthday.jpg" alt="Birthday cakes">
+
+                            <div class="occasion-icon">
+                                <i class="fa-solid fa-cake-candles"></i>
+                            </div>
+                        </div>
+
+                        <div class="occasion-info">
+
+                            <h5>Birthday Cakes</h5>
+
+                            <p>
+                                Fun, colourful and creative cakes for kids and grown-ups,
+                                with any theme, name or number.
+                            </p>
+
+                            <a href="#order" class="occasion-link">
+                                ORDER NOW
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Wedding -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="occasion-card">
+
+                        <div class="occasion-image">
+                            <img src="images/wedding.jpg" alt="Wedding cakes">
+
+                            <div class="occasion-icon">
+                                <i class="fa-solid fa-ring"></i>
+                            </div>
+                        </div>
+
+                        <div class="occasion-info">
+
+                            <h5>Wedding Cakes</h5>
+
+                            <p>
+                                Elegant tiered cakes with fresh flowers and gold details,
+                                made for your big day.
+                            </p>
+
+                            <a href="#order" class="occasion-link">
+                                ORDER NOW
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Anniversary -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="occasion-card">
+
+                        <div class="occasion-image">
+                            <img src="images/anniversary.jpg" alt="Anniversary cakes">
+
+                            <div class="occasion-icon">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                        </div>
+
+                        <div class="occasion-info">
+
+                            <h5>Anniversary Cakes</h5>
+
+                            <p>
+                                Romantic cakes and dessert boxes to celebrate every year
+                                you have spent together.
+                            </p>
+
+                            <a href="#order" class="occasion-link">
+                                ORDER NOW
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Baby Shower -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="occasion-card">
+
+                        <div class="occasion-image">
+                            <img src="images/baby-shower.jpg" alt="Baby shower cakes">
+
+                            <div class="occasion-icon">
+                                <i class="fa-solid fa-baby"></i>
+                            </div>
+                        </div>
+
+                        <div class="occasion-info">
+
+                            <h5>Baby Showers</h5>
+
+                            <p>
+                                Soft pastel cakes and cupcakes to welcome the newest
+                                little member of the family.
+                            </p>
+
+                            <a href="#order" class="occasion-link">
+                                ORDER NOW
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Graduation -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="occasion-card">
+
+                        <div class="occasion-image">
+                            <img src="images/graduation.jpg" alt="Graduation cakes">
+
+                            <div class="occasion-icon">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                        </div>
+
+                        <div class="occasion-info">
+
+                            <h5>Graduation &amp; Success</h5>
+
+                            <p>
+                                Celebrate big achievements, new jobs and promotions
+                                with a cake made to impress.
+                            </p>
+
+                            <a href="#order" class="occasion-link">
+                                ORDER NOW
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Parties -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="occasion-card">
+
+                        <div class="occasion-image">
+                            <img src="images/party.jpg" alt="Party and festive treats">
+
+                            <div class="occasion-icon">
+                                <i class="fa-solid fa-star-and-crescent"></i>
+                            </div>
+                        </div>
+
+                        <div class="occasion-info">
+
+                            <h5>Festive &amp; Parties</h5>
+
+                            <p>
+                                Eid, Ramadan gatherings, family get-togethers and
+                                office parties, covered with sweets.
+                            </p>
+
+                            <a href="#order" class="occasion-link">
+                                ORDER NOW
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== HOW IT WORKS ===== -->
+
+    <section class="steps-section">
+
+        <div class="container">
+
+            <div class="section-heading text-center">
+
+                <span class="section-label">✦ HOW IT WORKS ✦</span>
+
+                <h2 class="section-title">
+                    Order In 4 Easy Steps
+                </h2>
+
+                <p>
+                    From your idea to your doorstep, we keep it simple.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            <i class="fa-solid fa-comments"></i>
+                            <small>1</small>
+                        </div>
+
+                        <h5>Share Your Idea</h5>
+
+                        <p>
+                            Tell us the occasion, theme, flavour and size you have in mind.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            <i class="fa-solid fa-pen-ruler"></i>
+                            <small>2</small>
+                        </div>
+
+                        <h5>We Design It</h5>
+
+                        <p>
+                            Our designer sends you a sketch and a price for your approval.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            <i class="fa-solid fa-cake-candles"></i>
+                            <small>3</small>
+                        </div>
+
+                        <h5>We Bake Fresh</h5>
+
+                        <p>
+                            Your cake is baked and decorated by hand for your event.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            <i class="fa-solid fa-truck-fast"></i>
+                            <small>4</small>
+                        </div>
+
+                        <h5>Delivered Fresh</h5>
+
+                        <p>
+                            We deliver it safely and on time, ready to be enjoyed.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== SIZES & FLAVOURS ===== -->
+
+    <section class="options-section">
+
+        <div class="container">
+
+            <div class="section-heading text-center">
+
+                <span class="section-label">✦ SIZES &amp; FLAVOURS ✦</span>
+
+                <h2 class="section-title">
+                    Pick The Perfect Size
+                </h2>
+
+                <p>
+                    Starting prices for custom cakes. Final price depends on the design.
+                </p>
+
+            </div>
+
+            <div class="row g-4 justify-content-center">
+
+                <!-- Small -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="size-card">
+
+                        <i class="fa-solid fa-cake-candles size-icon"></i>
+
+                        <h5>Small</h5>
+
+                        <div class="serves">
+                            SERVES 6 - 8 PEOPLE
+                        </div>
+
+                        <div class="price">
+                            Rs. 2,500 <small>onwards</small>
+                        </div>
+
+                        <ul>
+                            <li><i class="fa-solid fa-check"></i>1 lb single-layer cake</li>
+                            <li><i class="fa-solid fa-check"></i>Simple cream decoration</li>
+                            <li><i class="fa-solid fa-check"></i>Name or message on top</li>
+                        </ul>
+
+                        <a href="#order" class="secondary-btn">
+                            Choose Small
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Medium -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="size-card popular">
+
+                        <span class="popular-tag">
+                            MOST POPULAR
+                        </span>
+
+                        <i class="fa-solid fa-cake-candles size-icon"></i>
+
+                        <h5>Medium</h5>
+
+                        <div class="serves">
+                            SERVES 12 - 15 PEOPLE
+                        </div>
+
+                        <div class="price">
+                            Rs. 4,500 <small>onwards</small>
+                        </div>
+
+                        <ul>
+                            <li><i class="fa-solid fa-check"></i>2 lb two-layer cake</li>
+                            <li><i class="fa-solid fa-check"></i>Themed custom design</li>
+                            <li><i class="fa-solid fa-check"></i>Fresh fruit or chocolate toppers</li>
+                        </ul>
+
+                        <a href="#order" class="main-btn">
+                            Choose Medium
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Grand -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="size-card">
+
+                        <i class="fa-solid fa-layer-group size-icon"></i>
+
+                        <h5>Grand</h5>
+
+                        <div class="serves">
+                            SERVES 25+ PEOPLE
+                        </div>
+
+                        <div class="price">
+                            Rs. 9,000 <small>onwards</small>
+                        </div>
+
+                        <ul>
+                            <li><i class="fa-solid fa-check"></i>Tiered cake, 4 lb and above</li>
+                            <li><i class="fa-solid fa-check"></i>Premium handmade decoration</li>
+                            <li><i class="fa-solid fa-check"></i>Perfect for weddings and events</li>
+                        </ul>
+
+                        <a href="#order" class="secondary-btn">
+                            Choose Grand
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Flavours -->
+
+            <div class="flavour-wrap">
+
+                <h5>Available Flavours</h5>
+
+                <div class="flavour-tags">
+
+                    <span class="flavour-tag">
+                        <i class="fa-solid fa-cookie"></i>
+                        Chocolate
+                    </span>
+
+                    <span class="flavour-tag">
+                        <i class="fa-solid fa-heart"></i>
+                        Red Velvet
+                    </span>
+
+                    <span class="flavour-tag">
+                        <i class="fa-solid fa-cloud"></i>
+                        Vanilla
+                    </span>
+
+                    <span class="flavour-tag">
+                        <i class="fa-solid fa-lemon"></i>
+                        Strawberry
+                    </span>
+
+                    <span class="flavour-tag">
+                        <i class="fa-solid fa-mug-hot"></i>
+                        Coffee Mocha
+                    </span>
+
+                    <span class="flavour-tag">
+                        <i class="fa-solid fa-star"></i>
+                        Caramel
+                    </span>
+
+                    <span class="flavour-tag">
+                        <i class="fa-solid fa-seedling"></i>
+                        Pistachio
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== GALLERY ===== -->
+
+    <section class="gallery-section" id="gallery">
+
+        <div class="container">
+
+            <div class="section-heading text-center">
+
+                <span class="section-label">✦ OUR DESIGNS ✦</span>
+
+                <h2 class="section-title">
+                    Celebration Gallery
+                </h2>
+
+                <p>
+                    A little inspiration from the celebrations we have been part of.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-3 col-md-4 col-6">
+
+                    <div class="gallery-item">
+                        <img src="images/gallery1.jpg" alt="Unicorn birthday cake">
+
+                        <div class="gallery-overlay">
+                            <h6>Unicorn Dream</h6>
+                            <span>BIRTHDAY</span>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-4 col-6">
+
+                    <div class="gallery-item">
+                        <img src="images/gallery2.jpg" alt="Three tier wedding cake">
+
+                        <div class="gallery-overlay">
+                            <h6>Golden Floral Tiers</h6>
+                            <span>WEDDING</span>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-4 col-6">
+
+                    <div class="gallery-item">
+                        <img src="images/gallery3.jpg" alt="Heart anniversary cake">
+
+                        <div class="gallery-overlay">
+                            <h6>Forever Heart</h6>
+                            <span>ANNIVERSARY</span>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-4 col-6">
+
+                    <div class="gallery-item">
+                        <img src="images/gallery4.jpg" alt="Party cupcake tower">
+
+                        <div class="gallery-overlay">
+                            <h6>Cupcake Tower</h6>
+                            <span>PARTY</span>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-4 col-6">
+
+                    <div class="gallery-item">
+                        <img src="images/gallery5.jpg" alt="Number birthday cake">
+
+                        <div class="gallery-overlay">
+                            <h6>Number Cake</h6>
+                            <span>BIRTHDAY</span>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-4 col-6">
+
+                    <div class="gallery-item">
+                        <img src="images/gallery6.jpg" alt="Elegant white wedding cake">
+
+                        <div class="gallery-overlay">
+                            <h6>Pure White Elegance</h6>
+                            <span>WEDDING</span>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-4 col-6">
+
+                    <div class="gallery-item">
+                        <img src="images/gallery7.jpg" alt="Rose anniversary cake">
+
+                        <div class="gallery-overlay">
+                            <h6>Rose Romance</h6>
+                            <span>ANNIVERSARY</span>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-4 col-6">
+
+                    <div class="gallery-item">
+                        <img src="images/gallery8.jpg" alt="Dessert table">
+
+                        <div class="gallery-overlay">
+                            <h6>Dessert Table</h6>
+                            <span>PARTY</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== ORDER FORM ===== -->
+
+    <section class="order-section" id="order">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-5 order-info">
+
+                    <span class="section-label">
+                        ✦ PLAN YOUR CAKE ✦
+                    </span>
+
+                    <h2 class="section-title">
+                        Let's Bake Your Celebration
+                    </h2>
+
+                    <p>
+                        Fill in the form with your celebration details.
+                        Please place your order at least 2 days before your event.
+                    </p>
+
+                    <div class="contact-item">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        <div>
+                            <strong>Call or WhatsApp</strong>
+                            <span>+92 300 0000000</span>
+                        </div>
+
+                    </div>
+
+                    <div class="contact-item">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <div>
+                            <strong>Email Us</strong>
+                            <span>hello@thecakestory.com</span>
+                        </div>
+
+                    </div>
+
+                    <div class="contact-item">
+
+                        <i class="fa-solid fa-clock"></i>
+
+                        <div>
+                            <strong>Order Timing</strong>
+                            <span>Mon - Sun: 10:00 AM - 10:00 PM</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-7">
+
+                    <div class="order-form">
+
+                        <form action="#" method="post">
+
+                            <h5>
+                                <i class="fa-solid fa-clipboard-list me-2"></i>
+                                Custom Cake Request
+                            </h5>
+
+                            <div class="row">
+
+                                <div class="col-md-6">
+
+                                    <label for="oName">
+                                        Your Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="oName"
+                                        name="name"
+                                        class="form-control"
+                                        placeholder="Full name"
+                                        required
+                                    >
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <label for="oPhone">
+                                        Phone Number
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        id="oPhone"
+                                        name="phone"
+                                        class="form-control"
+                                        placeholder="03XX XXXXXXX"
+                                        pattern="03[0-9]{2}[0-9]{7}"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="row">
+
+                                <div class="col-md-6">
+
+                                    <label for="oOccasion">
+                                        Occasion
+                                    </label>
+
+                                    <select
+                                        id="oOccasion"
+                                        name="occasion"
+                                        class="form-select"
+                                        required
+                                    >
+
+                                        <option value="">
+                                            Select occasion
+                                        </option>
+
+                                        <option>Birthday</option>
+                                        <option>Wedding</option>
+                                        <option>Anniversary</option>
+                                        <option>Baby Shower</option>
+                                        <option>Graduation</option>
+                                        <option>Festive / Party</option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <label for="oDate">
+                                        Event Date
+                                    </label>
+
+                                    <input
+                                        type="date"
+                                        id="oDate"
+                                        name="event_date"
+                                        class="form-control"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="row">
+
+                                <div class="col-md-6">
+
+                                    <label for="oSize">
+                                        Cake Size
+                                    </label>
+
+                                    <select
+                                        id="oSize"
+                                        name="cake_size"
+                                        class="form-select"
+                                    >
+
+                                        <option>Small (6 - 8 people)</option>
+                                        <option>Medium (12 - 15 people)</option>
+                                        <option>Grand (25+ people)</option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <label for="oFlavour">
+                                        Flavour
+                                    </label>
+
+                                    <select
+                                        id="oFlavour"
+                                        name="flavour"
+                                        class="form-select"
+                                    >
+
+                                        <option>Chocolate</option>
+                                        <option>Red Velvet</option>
+                                        <option>Vanilla</option>
+                                        <option>Strawberry</option>
+                                        <option>Coffee Mocha</option>
+                                        <option>Caramel</option>
+                                        <option>Pistachio</option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+                            <label for="oDetails">
+                                Design &amp; Message
+                            </label>
+
+                            <textarea
+                                id="oDetails"
+                                name="details"
+                                class="form-control"
+                                rows="4"
+                                placeholder="Theme, colours, name or message you want on the cake..."
+                            ></textarea>
+
+
+                            <button type="submit" class="main-btn w-100">
+
+                                Send Request
+
+                                <i class="fa-solid fa-paper-plane ms-1"></i>
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== FAQ ===== -->
+
+    <section class="faq-section">
+
+        <div class="container">
+
+            <div class="section-heading text-center">
+
+                <span class="section-label">
+                    ✦ GOOD TO KNOW ✦
+                </span>
+
+                <h2 class="section-title">
+                    Frequently Asked Questions
+                </h2>
+
+                <p>
+                    Find answers to some common questions about our celebration cakes.
+                </p>
+
+            </div>
+
+            <div class="faq-wrap">
+
+                <div class="accordion" id="faqAccordion">
+
+
+                    <div class="accordion-item">
+
+                        <h2 class="accordion-header">
+
+                            <button
+                                class="accordion-button"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq1"
+                            >
+                                How early should I place my order?
+                            </button>
+
+                        </h2>
+
+                        <div
+                            id="faq1"
+                            class="accordion-collapse collapse show"
+                            data-bs-parent="#faqAccordion"
+                        >
+
+                            <div class="accordion-body">
+
+                                We recommend ordering at least 2 days before your event.
+                                For wedding and tiered cakes, please contact us a week
+                                early so we can plan the design properly.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="accordion-item">
+
+                        <h2 class="accordion-header">
+
+                            <button
+                                class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq2"
+                            >
+                                Can I share my own design or picture?
+                            </button>
+
+                        </h2>
+
+                        <div
+                            id="faq2"
+                            class="accordion-collapse collapse"
+                            data-bs-parent="#faqAccordion"
+                        >
+
+                            <div class="accordion-body">
+
+                                Yes, please! Send us a reference picture on WhatsApp
+                                and our designer will recreate it, or suggest a similar
+                                design that fits your budget.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="accordion-item">
+
+                        <h2 class="accordion-header">
+
+                            <button
+                                class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq3"
+                            >
+                                Do you deliver?
+                            </button>
+
+                        </h2>
+
+                        <div
+                            id="faq3"
+                            class="accordion-collapse collapse"
+                            data-bs-parent="#faqAccordion"
+                        >
+
+                            <div class="accordion-body">
+
+                                We deliver across the city. Delivery charges depend
+                                on your location and we will tell you the exact amount
+                                when we confirm your order.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="accordion-item">
+
+                        <h2 class="accordion-header">
+
+                            <button
+                                class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq4"
+                            >
+                                Do you make eggless or sugar-free cakes?
+                            </button>
+
+                        </h2>
+
+                        <div
+                            id="faq4"
+                            class="accordion-collapse collapse"
+                            data-bs-parent="#faqAccordion"
+                        >
+
+                            <div class="accordion-body">
+
+                                Yes, we can make eggless cakes on request.
+                                Please mention any allergies or special needs
+                                when placing your order.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="accordion-item">
+
+                        <h2 class="accordion-header">
+
+                            <button
+                                class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq5"
+                            >
+                                How do I pay and can I change my order later?
+                            </button>
+
+                        </h2>
+
+                        <div
+                            id="faq5"
+                            class="accordion-collapse collapse"
+                            data-bs-parent="#faqAccordion"
+                        >
+
+                            <div class="accordion-body">
+
+                                We take a small advance to confirm your order
+                                and the rest on delivery. Changes are possible
+                                up to 24 hours before the event.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== CTA ===== -->
+
+    <section class="cta-section">
+
+        <div class="container">
+
+            <h2>
+                Make Your Moment Sweeter
+            </h2>
+
+            <p>
+                Every celebration deserves a cake with a story.
+                Let us bake yours.
+            </p>
+
+            <a href="#order" class="main-btn">
+
+                <i class="fa-solid fa-cake-candles me-2"></i>
+                Order Your Cake
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Bootstrap JavaScript intentionally not included -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

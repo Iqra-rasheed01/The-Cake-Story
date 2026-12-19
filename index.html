@@ -9,19 +9,17 @@
     <title>The Cake Story | Freshly Baked With Love</title>
 
     <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
-        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <style>
 
-        /* ===== GLOBAL STYLING ===== */
+        /* ================= GENERAL CSS ================= */
 
         :root {
             --cream: #F8F1E7;
@@ -31,6 +29,7 @@
             --gold: #B88746;
             --soft-gold: #EAD8BD;
             --text: #795D50;
+            --white: #FFFFFF;
         }
 
         * {
@@ -39,668 +38,600 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
         body {
             font-family: 'DM Sans', sans-serif;
             background-color: var(--light-cream);
-            color: var(--brown);
-        }
-
-
-        /* ===== NAVBAR ===== */
-
-        .site-navbar {
-            background-color: var(--cream);
-            padding: 12px 0;
-            box-shadow: 0 3px 15px rgba(74, 44, 36, 0.08);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .navbar-brand img {
-            width: 220px;
-            max-height: 75px;
-            object-fit: contain;
-        }
-
-        .site-navbar .navbar-nav {
-            align-items: center;
-            gap: 8px;
-        }
-
-        .site-navbar .nav-link {
-            color: var(--brown);
-            font-size: 14px;
-            font-weight: 600;
-            padding: 11px 15px !important;
-            border-radius: 5px;
-            transition: all 0.3s ease;
-        }
-
-        .site-navbar .nav-link:hover,
-        .site-navbar .nav-link.active {
-            background-color: var(--soft-gold);
-            color: var(--dark-brown);
-        }
-
-        .site-navbar .navbar-toggler {
-            border-color: var(--brown);
-            box-shadow: none;
-        }
-
-        .site-navbar .navbar-toggler-icon {
-            filter: sepia(1) saturate(3);
-        }
-
-        .order-btn {
-            background-color: var(--brown);
-            color: white !important;
-            padding: 11px 21px !important;
-            border-radius: 5px;
-            margin-left: 8px;
-            transition: 0.3s ease;
-        }
-
-        .order-btn:hover {
-            background-color: var(--gold) !important;
-            color: white !important;
-        }
-
-
-        /* ===== HERO SECTION ===== */
-
-        .hero-section {
-            background-color: var(--cream);
-            padding: 85px 0;
-            overflow: hidden;
-        }
-
-        .hero-content {
-            padding: 20px 30px 20px 10px;
-        }
-
-        /* Welcome Badge */
-
-        .badge-pill {
-            display: inline-block;
-            background-color: var(--soft-gold);
-            color: var(--brown);
-            padding: 9px 19px;
-            border-radius: 30px;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            margin-bottom: 24px;
-        }
-
-        /* Hero Heading */
-
-        .hero-title {
-            font-family: 'Playfair Display', serif;
-            color: var(--dark-brown);
-            font-size: clamp(42px, 5vw, 65px);
-            font-weight: 600;
-            line-height: 1.15;
-            margin-bottom: 22px;
-        }
-
-        .hero-title span {
-            color: var(--gold);
-            display: block;
-        }
-
-        /* Hero Description */
-
-        .hero-description {
             color: var(--text);
-            font-size: 15px;
-            line-height: 1.9;
-            max-width: 480px;
-            margin-bottom: 28px;
         }
 
-        /* Hero Buttons */
-
-        .hero-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 13px;
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: 'Playfair Display', serif;
+            color: var(--brown);
         }
 
-        .main-btn,
-        .secondary-btn {
-            display: inline-block;
-            text-decoration: none;
-            padding: 13px 23px;
-            border-radius: 5px;
-            font-size: 13px;
-            font-weight: 600;
-            transition: all 0.3s ease;
+        .section-padding {
+            padding: 85px 0;
+        }
+
+        .section-subtitle {
+            color: var(--gold);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 700;
+            margin: 12px 0;
+        }
+
+        .section-description {
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.8;
         }
 
         .main-btn {
-            background-color: var(--brown);
-            color: white;
-            border: 1px solid var(--brown);
+            background-color: var(--gold);
+            color: var(--white);
+            padding: 13px 28px;
+            border: 2px solid var(--gold);
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
         }
 
         .main-btn:hover {
-            background-color: var(--gold);
-            border-color: var(--gold);
-            color: white;
-            transform: translateY(-3px);
-        }
-
-        .secondary-btn {
-            color: var(--brown);
-            border: 1px solid var(--brown);
-        }
-
-        .secondary-btn:hover {
             background-color: var(--brown);
-            color: white;
-            transform: translateY(-3px);
+            border-color: var(--brown);
+            color: var(--white);
+        }
+
+        .outline-btn {
+            background-color: transparent;
+            color: var(--brown);
+            padding: 13px 28px;
+            border: 2px solid var(--brown);
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .outline-btn:hover {
+            background-color: var(--brown);
+            color: var(--white);
         }
 
 
-        /* ===== HERO SEARCH ===== */
+        /* ================= NAVBAR ================= */
 
-        .hero-search {
+        .navbar {
+            background-color: var(--light-cream);
+            padding: 15px 0;
+            box-shadow: 0 3px 15px rgba(74, 44, 36, 0.08);
+        }
+
+        .navbar-brand img {
+            width: 150px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--brown);
+            font-weight: 600;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--gold);
+        }
+
+        .navbar-toggler {
+            border: 1px solid var(--gold);
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+
+        /* ================= HERO SECTION ================= */
+
+        .hero-section {
+            background-color: var(--cream);
+            padding: 80px 0;
+            min-height: 600px;
             display: flex;
             align-items: center;
-            max-width: 450px;
-            margin-top: 30px;
-            background-color: white;
-            padding: 6px;
-            border: 1px solid #E9DFD1;
-            border-radius: 7px;
-            box-shadow: 0 5px 18px rgba(74, 44, 36, 0.07);
         }
 
-        .hero-search input {
-            flex: 1;
-            min-width: 0;
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--soft-gold);
+            color: var(--brown);
+            padding: 9px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 58px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: var(--gold);
+        }
+
+        .hero-content p {
+            line-height: 1.9;
+            margin-bottom: 28px;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 180px 180px 20px 20px;
+            box-shadow: 15px 15px 0 var(--soft-gold);
+        }
+
+        .search-box {
+            display: flex;
+            max-width: 430px;
+            background-color: var(--white);
+            border-radius: 30px;
+            padding: 5px;
+            margin-top: 25px;
+            box-shadow: 0 5px 20px rgba(74, 44, 36, 0.08);
+        }
+
+        .search-box input {
             border: none;
             outline: none;
-            padding: 11px 12px;
-            font-size: 13px;
-            color: var(--brown);
+            padding: 10px 15px;
+            flex: 1;
+            min-width: 0;
             background: transparent;
         }
 
-        .hero-search input::placeholder {
-            color: #A58C7D;
+        .search-box button {
+            background-color: var(--gold);
+            color: var(--white);
+            border: none;
+            border-radius: 25px;
+            padding: 10px 20px;
         }
 
-        .hero-search button {
-            background-color: var(--brown);
-            color: white;
-            border: none;
-            padding: 11px 20px;
-            border-radius: 5px;
-            font-size: 13px;
+
+        /* ================= OUR TREATS ================= */
+
+        .treats-section {
+            background-color: var(--light-cream);
+        }
+
+        .filter-buttons {
+            margin: 35px 0;
+        }
+
+        .filter-btn {
+            border: 1px solid var(--soft-gold);
+            background-color: var(--white);
+            color: var(--brown);
+            padding: 9px 22px;
+            border-radius: 25px;
+            margin: 5px;
             font-weight: 600;
             transition: 0.3s;
         }
 
-        .hero-search button:hover {
+        .filter-btn:hover,
+        .filter-btn.active {
             background-color: var(--gold);
+            border-color: var(--gold);
+            color: var(--white);
         }
 
-
-        /* ===== HERO IMAGE ===== */
-
-        .hero-image {
-            position: relative;
-            padding: 10px;
+        .product-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(74, 44, 36, 0.07);
+            transition: 0.3s;
+            height: 100%;
         }
 
-        .hero-image img {
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(74, 44, 36, 0.13);
+        }
+
+        .product-card img {
             width: 100%;
-            height: 440px;
+            height: 250px;
             object-fit: cover;
-            border-radius: 12px;
-            box-shadow: 0 12px 30px rgba(74, 44, 36, 0.13);
         }
 
-        /* Image Label */
-
-        .image-label {
-            position: absolute;
-            bottom: 30px;
-            left: -10px;
-            background-color: var(--light-cream);
-            padding: 16px 23px;
-            border-radius: 5px;
-            box-shadow: 0 5px 20px rgba(74, 44, 36, 0.12);
+        .product-content {
+            padding: 22px;
         }
 
-        .image-label small {
-            display: block;
-            color: var(--gold);
-            font-size: 10px;
-            letter-spacing: 2px;
+        .product-content h4 {
+            font-size: 21px;
             font-weight: 700;
         }
 
-        .image-label strong {
-            display: block;
-            font-family: 'Playfair Display', serif;
+        .product-content p {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .product-price {
+            color: var(--gold);
             font-size: 19px;
-            color: var(--brown);
+            font-weight: 700;
+        }
+
+        .product-item {
+            margin-bottom: 25px;
+        }
+
+
+        /* ================= OUR STORY ================= */
+
+        .story-section {
+            background-color: var(--cream);
+        }
+
+        .story-image {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: -12px 12px 0 var(--soft-gold);
+        }
+
+        .story-content h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .story-content p {
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .story-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .story-list li {
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .story-list i {
+            color: var(--gold);
+            margin-right: 10px;
+        }
+
+
+        /* ================= CELEBRATIONS ================= */
+
+        .celebrations-section {
+            background-color: var(--light-cream);
+        }
+
+        .celebration-card {
+            background-color: var(--white);
+            padding: 35px 25px;
+            border-radius: 15px;
+            text-align: center;
+            height: 100%;
+            border-bottom: 4px solid var(--soft-gold);
+            box-shadow: 0 5px 20px rgba(74, 44, 36, 0.06);
+            transition: 0.3s;
+        }
+
+        .celebration-card:hover {
+            transform: translateY(-8px);
+            border-bottom-color: var(--gold);
+        }
+
+        .celebration-card i {
+            font-size: 38px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .celebration-card h4 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .celebration-card p {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+
+        /* ================= CONTACT SECTION ================= */
+
+        .contact-section {
+            background-color: var(--cream);
+        }
+
+        .contact-info {
+            background-color: var(--brown);
+            color: var(--white);
+            padding: 35px;
+            border-radius: 15px;
+            height: 100%;
+        }
+
+        .contact-info h3 {
+            color: var(--white);
+            margin-bottom: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .contact-item i {
+            color: var(--gold);
+            font-size: 20px;
+            margin-right: 15px;
             margin-top: 5px;
         }
 
-        /* Fresh Badge */
+        .contact-item p {
+            margin: 0;
+            line-height: 1.7;
+        }
 
-        .fresh-badge {
-            position: absolute;
-            top: 0;
-            right: 0;
-            height: 85px;
-            width: 85px;
-            border-radius: 50%;
-            background-color: var(--gold);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            line-height: 1.5;
-            transform: rotate(10deg);
-            box-shadow: 0 5px 15px rgba(74, 44, 36, 0.15);
+        .contact-form {
+            background-color: var(--white);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(74, 44, 36, 0.07);
+        }
+
+        .contact-form .form-control {
+            padding: 13px;
+            border: 1px solid var(--soft-gold);
+            border-radius: 8px;
+        }
+
+        .contact-form .form-control:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(184, 135, 70, 0.12);
+        }
+
+        .contact-form textarea {
+            resize: none;
         }
 
 
-        /* ===== RESPONSIVE DESIGN ===== */
+        /* ================= FOOTER ================= */
+
+        .footer-section {
+            background-color: var(--dark-brown);
+            color: var(--soft-gold);
+            padding: 65px 0 20px;
+        }
+
+        .footer-logo {
+            width: 150px;
+            height: 65px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .footer-section h5 {
+            color: var(--white);
+            margin-bottom: 22px;
+            font-weight: 700;
+        }
+
+        .footer-section p {
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--soft-gold);
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border-radius: 50%;
+            margin-right: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            margin-top: 40px;
+            padding-top: 20px;
+            text-align: center;
+        }
+
+
+        /* ================= RESPONSIVE CSS ================= */
 
         @media (max-width: 991px) {
 
-            .site-navbar .navbar-nav {
-                align-items: flex-start;
-                padding-top: 15px;
-                gap: 4px;
-            }
-
-            .site-navbar .nav-link {
-                width: 100%;
-            }
-
-            .order-btn {
-                margin: 8px 0;
-            }
-
-            .hero-section {
-                padding: 65px 0;
-            }
-
-            .hero-content {
-                text-align: center;
-                padding: 15px;
-            }
-
-            .hero-description {
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .hero-buttons {
-                justify-content: center;
-            }
-
-            .hero-search {
-                margin-left: auto;
-                margin-right: auto;
+            .hero-content h1 {
+                font-size: 45px;
             }
 
             .hero-image {
+                height: 380px;
                 margin-top: 35px;
             }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .navbar-nav {
+                padding-top: 15px;
+            }
+
         }
 
         @media (max-width: 576px) {
 
-            .navbar-brand img {
-                width: 175px;
+            .section-padding {
+                padding: 60px 0;
             }
 
             .hero-section {
-                padding: 45px 0;
+                padding: 55px 0;
             }
 
-            .hero-title {
-                font-size: 40px;
+            .hero-content h1 {
+                font-size: 38px;
             }
 
-            .hero-description {
-                font-size: 14px;
-            }
-
-            .hero-image img {
+            .hero-image {
                 height: 300px;
             }
 
-            .image-label {
-                left: 0;
-                bottom: 20px;
-                padding: 12px 16px;
+            .section-title {
+                font-size: 31px;
             }
 
-            .image-label strong {
-                font-size: 16px;
+            .story-content h2 {
+                font-size: 32px;
             }
 
-            .fresh-badge {
-                width: 70px;
-                height: 70px;
-                font-size: 8px;
+            .story-image {
+                height: 300px;
+                margin-bottom: 35px;
             }
 
-            .hero-search button {
-                padding: 11px 13px;
+            .contact-info,
+            .contact-form {
+                padding: 25px;
             }
+
+            .filter-btn {
+                padding: 8px 15px;
+                font-size: 13px;
+            }
+
         }
 
-
-/* ===== OUR TREATS SECTION ===== */
-
-.treats-section {
-    background-color: #FFFCF7;
-    padding: 85px 0;
-}
-
-/* Section Heading */
-
-.treats-heading {
-    max-width: 650px;
-    margin: 0 auto 35px;
-}
-
-.section-label {
-    color: #B88746;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 3px;
-}
-
-.treats-heading h2 {
-    font-family: 'Playfair Display', serif;
-    color: #38251B;
-    font-size: 40px;
-    font-weight: 600;
-    margin: 15px 0;
-}
-
-.treats-heading p {
-    color: #88796D;
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-/* Category Filters */
-
-.treats-filters {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 40px;
-}
-
-.filter-btn {
-    background-color: transparent;
-    color: #4A2C24;
-    border: 1px solid #E9DFD1;
-    padding: 10px 22px;
-    border-radius: 30px;
-    font-size: 13px;
-    font-weight: 600;
-    transition: 0.3s ease;
-}
-
-.filter-btn:hover,
-.filter-btn.active {
-    background-color: #4A2C24;
-    color: #FFFFFF;
-    border-color: #4A2C24;
-}
-
-/* Product Card */
-
-.treat-card {
-    height: 100%;
-    background-color: #FFFFFF;
-    border: 1px solid #F0E8DE;
-    border-radius: 9px;
-    overflow: hidden;
-    transition: 0.3s ease;
-}
-
-.treat-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 12px 25px rgba(74, 44, 36, 0.10);
-}
-
-/* Product Image */
-
-.treat-image {
-    height: 230px;
-    position: relative;
-    overflow: hidden;
-}
-
-.treat-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-}
-
-.treat-card:hover .treat-image img {
-    transform: scale(1.06);
-}
-
-/* Product Tag */
-
-.product-tag {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    background-color: #EAD8BD;
-    color: #4A2C24;
-    padding: 6px 12px;
-    font-size: 10px;
-    font-weight: 700;
-    border-radius: 3px;
-}
-
-/* Product Details */
-
-.treat-info {
-    padding: 20px 17px;
-}
-
-.product-category {
-    color: #B88746;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.treat-info h5 {
-    color: #38251B;
-    font-family: 'Playfair Display', serif;
-    font-size: 19px;
-    margin: 9px 0;
-}
-
-.treat-info p {
-    color: #88796D;
-    font-size: 12px;
-    line-height: 1.7;
-    min-height: 42px;
-}
-
-/* Price and Cart */
-
-.product-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-top: 18px;
-}
-
-.product-bottom h6 {
-    color: #4A2C24;
-    font-size: 15px;
-    font-weight: 700;
-    margin: 0;
-}
-
-.cart-btn {
-    background-color: #4A2C24;
-    color: #FFFFFF;
-    border: none;
-    padding: 9px 12px;
-    border-radius: 4px;
-    font-size: 11px;
-    font-weight: 600;
-    transition: 0.3s ease;
-}
-
-.cart-btn:hover {
-    background-color: #B88746;
-}
-
-/* View All Button */
-
-.view-treats {
-    margin-top: 45px;
-}
-
-.view-all-btn {
-    display: inline-block;
-    color: #4A2C24;
-    border: 1px solid #4A2C24;
-    padding: 13px 30px;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    transition: 0.3s ease;
-}
-
-.view-all-btn:hover {
-    background-color: #4A2C24;
-    color: #FFFFFF;
-}
-
-/* Responsive */
-
-@media (max-width: 576px) {
-
-    .treats-section {
-        padding: 60px 0;
-    }
-
-    .treats-heading h2 {
-        font-size: 30px;
-    }
-
-    .treat-image {
-        height: 210px;
-    }
-
-    .treats-filters {
-        gap: 8px;
-    }
-
-    .filter-btn {
-        padding: 8px 14px;
-        font-size: 11px;
-    }
-
-}
-
-
     </style>
-
 </head>
 
 <body>
 
-    <!-- ===== NAVBAR ===== -->
+    <!-- ================= NAVBAR ================= -->
 
-    <header>
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
 
-        <nav class="navbar navbar-expand-lg navbar-light site-navbar">
+            <a class="navbar-brand" href="#home">
+                <img src="images/Logo.png" alt="The Cake Story Logo">
+            </a>
 
-            <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#Bakery">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-                <!-- Logo -->
+            <div class="collapse navbar-collapse" id="Bakery">
 
-                <a class="navbar-brand" href="#home">
-                    <img src="images/Logo.png" alt="The Cake Story Logo">
-                </a>
+                <ul class="navbar-nav ms-auto align-items-lg-center">
 
-                <!-- Mobile Toggle -->
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
 
-                <button class="navbar-toggler" type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#Bakery"
-                    aria-controls="Bakery"
-                    aria-expanded="false"
-                    aria-label="Toggle navigation">
+                    <li class="nav-item">
+                        <a href="Our Treats.html" class="nav-link">Our Treats</a>
+                    </li>
 
-                    <span class="navbar-toggler-icon"></span>
+                    <li class="nav-item">
+                        <a href="Our Story.html" class="nav-link">Our Story</a>
+                    </li>
 
-                </button>
+                    <li class="nav-item">
+                        <a href="Celebrations.html" class="nav-link">Celebrations</a>
+                    </li>
 
-                <!-- Navigation Links -->
+                    <li class="nav-item">
+                        <a href="Contact.html" class="nav-link">Contact</a>
+                    </li>
 
-                <div class="collapse navbar-collapse" id="Bakery">
+                    <li class="nav-item ms-lg-3">
+                        <a href="Contact.html" class="main-btn">Order Now</a>
+                    </li>
 
-                    <ul class="navbar-nav ms-auto">
-
-                        <li class="nav-item">
-                            <a href="#home" class="nav-link active">Home</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a href="#treats" class="nav-link">Our Treats</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a href="#about" class="nav-link">Our Story</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a href="#celebrations" class="nav-link">Celebrations</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a href="#contact" class="nav-link">Contact</a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a href="#treats" class="nav-link order-btn">Order Now</a>
-                        </li>
-
-                    </ul>
-
-                </div>
+                </ul>
 
             </div>
-
-        </nav>
-
-    </header>
+        </div>
+    </nav>
 
 
-    <!-- ===== HERO SECTION ===== -->
+    <!-- ================= HERO SECTION ================= -->
 
     <section class="hero-section" id="home">
 
@@ -708,83 +639,375 @@
 
             <div class="row align-items-center">
 
-                <!-- Hero Content -->
-
                 <div class="col-lg-6 hero-content">
 
-                    <span class="badge-pill">
-                        ✦ Welcome to The Cake Story ✦
+                    <span class="hero-badge">
+                        <i class="fa-solid fa-heart"></i>
+                        Freshly Baked With Love
                     </span>
 
-                    <h1 class="hero-title">
-                        Every Cake Has
-                        <span>A Sweet Story.</span>
+                    <h1>
+                        Sweet Moments,
+                        <span>Beautifully Baked.</span>
                     </h1>
 
-                    <p class="hero-description">
-                        From beautiful birthday cakes to delicious desserts,
-                        we make every celebration sweeter with our freshly
-                        baked creations. Discover the perfect treat for
-                        every special moment.
+                    <p>
+                        Welcome to The Cake Story, where every bite tells a
+                        delicious story. Discover freshly baked cakes,
+                        cupcakes and desserts made with love and care.
                     </p>
 
-                    <!-- Buttons -->
+                    <a href="Our Treats.html" class="main-btn">
+                        Explore Our Treats
+                        <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </a>
 
-                    <div class="hero-buttons">
+                    <a href="#about" class="outline-btn ms-2">
+                        Our Story
+                    </a>
 
-                        <a href="#treats" class="main-btn">
-                            Explore Our Cakes →
-                        </a>
+                    <div class="search-box">
 
-                        <a href="#about" class="secondary-btn">
-                            Discover More
-                        </a>
+                        <input type="text" id="searchInput" placeholder="Search your favourite treat...">
 
-                    </div>
-
-                    <!-- Search -->
-
-                    <div class="hero-search">
-
-                        <input type="text"
-                            placeholder="Search your favourite cake..."
-                            aria-label="Search cakes">
-
-                        <button type="button">
-                            Search
+                        <button type="button" id="searchBtn">
+                            <i class="fa-solid fa-search"></i>
                         </button>
 
                     </div>
 
                 </div>
 
+                <div class="col-lg-6">
 
-                <!-- Hero Image -->
+                    <img src="images/img1.JPG" alt="Freshly Baked Cake" class="hero-image">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= OUR TREATS ================= -->
+
+    <section class="treats-section section-padding" id="treats">
+
+        <div class="container">
+
+            <div class="text-center">
+
+                <span class="section-subtitle">Our Delicious Collection</span>
+
+                <h2 class="section-title">Explore Our Treats</h2>
+
+                <p class="section-description">
+                    From delicious cakes to delightful cupcakes, explore
+                    our collection of freshly prepared sweet treats.
+                </p>
+
+            </div>
+
+
+            <!-- Filter Buttons -->
+
+            <div class="filter-buttons text-center">
+
+                <button class="filter-btn active" data-filter="all">All Treats</button>
+
+                <button class="filter-btn" data-filter="cakes">Cakes</button>
+
+                <button class="filter-btn" data-filter="cupcakes">Cupcakes</button>
+
+                <button class="filter-btn" data-filter="desserts">Desserts</button>
+
+            </div>
+
+
+            <!-- Products -->
+
+            <div class="row" id="productContainer">
+
+                <div class="col-lg-3 col-md-6 product-item" data-category="cakes">
+
+                    <div class="product-card">
+
+                        <img src="images/images.jfif" alt="Chocolate Delight Cake">
+
+                        <div class="product-content">
+
+                            <h4>Chocolate Delight</h4>
+
+                            <p>
+                                Rich chocolate layers with smooth and creamy frosting.
+                            </p>
+
+                            <div class="d-flex justify-content-between align-items-center">
+
+                                <span class="product-price">Rs. 2,500</span>
+
+                                <a href="#contact" class="main-btn">Order</a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6 product-item" data-category="cakes">
+
+                    <div class="product-card">
+
+                        <img src="images/Strawberry cake.png" alt="Strawberry Dream Cake">
+
+                        <div class="product-content">
+
+                            <h4>Strawberry Dream</h4>
+
+                            <p>
+                                Soft vanilla cake topped with fresh strawberries.
+                            </p>
+
+                            <div class="d-flex justify-content-between align-items-center">
+
+                                <span class="product-price">Rs. 2,800</span>
+
+                                <a href="#contact" class="main-btn">Order</a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6 product-item" data-category="cupcakes">
+
+                    <div class="product-card">
+
+                        <img src="images/chocolate cupcake.png" alt="Chocolate Cupcakes">
+
+                        <div class="product-content">
+
+                            <h4>Chocolate Cupcakes</h4>
+
+                            <p>
+                                Delicious chocolate cupcakes with creamy toppings.
+                            </p>
+
+                            <div class="d-flex justify-content-between align-items-center">
+
+                                <span class="product-price">Rs. 1,200</span>
+
+                                <a href="#contact" class="main-btn">Order</a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6 product-item" data-category="desserts">
+
+                    <div class="product-card">
+
+                        <img src="images/Sweet Dessert Box.jpg" alt="Sweet Dessert Box">
+
+                        <div class="product-content">
+
+                            <h4>Sweet Dessert Box</h4>
+
+                            <p>
+                                A delightful combination of delicious sweet desserts.
+                            </p>
+
+                            <div class="d-flex justify-content-between align-items-center">
+
+                                <span class="product-price">Rs. 1,800</span>
+
+                                <a href="#contact" class="main-btn">Order</a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p id="noResults" class="text-center mt-4" style="display: none;">
+                No matching treats found. Please try another search.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= OUR STORY ================= -->
+
+    <section class="story-section section-padding" id="about">
+
+        <div class="container">
+
+            <div class="row align-items-center">
 
                 <div class="col-lg-6">
 
-                    <div class="hero-image">
+                    <img src="images/img1.JPG" alt="Our Bakery Story" class="story-image">
 
-                        <img src="images/img1.JPG"
-                            alt="Delicious freshly baked chocolate cake">
+                </div>
 
-                        <!-- Floating Label -->
+                <div class="col-lg-6 story-content">
 
-                        <div class="image-label">
+                    <span class="section-subtitle">A Little About Us</span>
 
-                            <small>OUR SPECIALITY</small>
+                    <h2>Our Story Is Made With Love</h2>
 
-                            <strong>Made With Love</strong>
+                    <p>
+                        At The Cake Story, we believe every celebration
+                        deserves something special. Our passion for baking
+                        inspires us to create beautiful and delicious treats
+                        for every occasion.
+                    </p>
 
-                        </div>
+                    <p>
+                        We focus on quality ingredients, fresh flavours and
+                        beautiful presentation to make every moment sweeter.
+                    </p>
 
-                        <!-- Fresh Badge -->
+                    <ul class="story-list">
 
-                        <div class="fresh-badge">
-                            BAKED<br>
-                            FRESH<br>
-                            DAILY ✦
-                        </div>
+                        <li>
+                            <i class="fa-solid fa-check-circle"></i>
+                            Freshly prepared with quality ingredients
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check-circle"></i>
+                            Beautiful designs for every celebration
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check-circle"></i>
+                            Made with passion and care
+                        </li>
+
+                    </ul>
+
+                    <a href="#contact" class="main-btn mt-3">
+                        Get In Touch
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CELEBRATIONS ================= -->
+
+    <section class="celebrations-section section-padding" id="celebrations">
+
+        <div class="container">
+
+            <div class="text-center">
+
+                <span class="section-subtitle">Make Every Moment Special</span>
+
+                <h2 class="section-title">Celebrate With Us</h2>
+
+                <p class="section-description">
+                    Make your special occasions more memorable with our
+                    delicious and beautifully designed cakes.
+                </p>
+
+            </div>
+
+
+            <div class="row mt-5">
+
+                <div class="col-lg-3 col-md-6 mb-4">
+
+                    <div class="celebration-card">
+
+                        <i class="fa-solid fa-cake-candles"></i>
+
+                        <h4>Birthdays</h4>
+
+                        <p>
+                            Celebrate birthdays with colourful and
+                            delicious custom-made cakes.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6 mb-4">
+
+                    <div class="celebration-card">
+
+                        <i class="fa-solid fa-heart"></i>
+
+                        <h4>Weddings</h4>
+
+                        <p>
+                            Make your big day unforgettable with elegant
+                            and beautiful wedding cakes.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6 mb-4">
+
+                    <div class="celebration-card">
+
+                        <i class="fa-solid fa-gift"></i>
+
+                        <h4>Anniversaries</h4>
+
+                        <p>
+                            Celebrate your beautiful journey with
+                            specially designed anniversary cakes.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-6 mb-4">
+
+                    <div class="celebration-card">
+
+                        <i class="fa-solid fa-champagne-glasses"></i>
+
+                        <h4>Special Events</h4>
+
+                        <p>
+                            Add sweetness to every gathering with our
+                            delightful desserts and cakes.
+                        </p>
 
                     </div>
 
@@ -797,170 +1020,151 @@
     </section>
 
 
-<!-- ===== OUR TREATS SECTION ===== -->
+    <!-- ================= CONTACT SECTION ================= -->
 
-<section class="treats-section" id="treats">
+    <section class="contact-section section-padding" id="contact">
 
-    <div class="container">
+        <div class="container">
 
-        <!-- Section Heading -->
-        <div class="treats-heading text-center">
+            <div class="text-center mb-5">
 
-            <span class="section-label">
-                ✦ OUR COLLECTION ✦
-            </span>
+                <span class="section-subtitle">We Would Love To Hear From You</span>
 
-            <h2>Discover Our Sweet Treats</h2>
+                <h2 class="section-title">Let's Get In Touch</h2>
 
-            <p>
-                Explore our delicious collection of freshly baked
-                cakes, cupcakes and handmade desserts.
-            </p>
+                <p class="section-description">
+                    Have a question or want to order a custom cake?
+                    Send us a message and let's make something sweet.
+                </p>
 
-        </div>
+            </div>
 
 
-        <!-- Category Filters -->
-        <div class="treats-filters">
+            <div class="row g-4">
 
-            <button class="filter-btn active">All Treats</button>
+                <div class="col-lg-5">
 
-            <button class="filter-btn">Cakes</button>
+                    <div class="contact-info">
 
-            <button class="filter-btn">Cupcakes</button>
+                        <h3>Contact Information</h3>
 
-            <button class="filter-btn">Desserts</button>
-
-            <button class="filter-btn">Cookies</button>
-
-        </div>
-
-
-        <!-- Product Cards -->
-        <div class="row g-4">
-
-            <!-- Product 1 -->
-            <div class="col-lg-3 col-md-6">
-
-                <div class="treat-card">
-
-                    <div class="treat-image">
-                        <img src="images\images.jfif" alt="Chocolate Cake">
-
-                        <span class="product-tag">Bestseller</span>
-                    </div>
-
-                    <div class="treat-info">
-
-                        <span class="product-category">CAKES</span>
-
-                        <h5>Chocolate Delight</h5>
-
-                        <p>
-                            Rich chocolate layers with creamy frosting.
+                        <p class="mb-4">
+                            Feel free to contact us for orders,
+                            inquiries and special requests.
                         </p>
 
-                        <div class="product-bottom">
-                            <h6>Rs. 2,500</h6>
 
-                            <button class="cart-btn">Add to Cart +</button>
+                        <div class="contact-item">
+
+                            <i class="fa-solid fa-phone"></i>
+
+                            <div>
+                                <strong>Phone</strong>
+                                <p>+92 300 0000000</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="contact-item">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            <div>
+                                <strong>Email</strong>
+                                <p>hello@thecakestory.com</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="contact-item">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            <div>
+                                <strong>Location</strong>
+                                <p>Lahore, Pakistan</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="contact-item">
+
+                            <i class="fa-solid fa-clock"></i>
+
+                            <div>
+                                <strong>Opening Hours</strong>
+                                <p>Monday - Saturday</p>
+                                <p>10:00 AM - 9:00 PM</p>
+                            </div>
+
                         </div>
 
                     </div>
 
                 </div>
 
-            </div>
+
+                <div class="col-lg-7">
+
+                    <div class="contact-form">
+
+                        <h3 class="mb-4">Send Us A Message</h3>
+
+                        <form id="contactForm">
+
+                            <div class="row">
+
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label">Your Name</label>
+
+                                    <input type="text" class="form-control" placeholder="Enter your name" required>
+
+                                </div>
 
 
-            <!-- Product 2 -->
-            <div class="col-lg-3 col-md-6">
+                                <div class="col-md-6 mb-3">
 
-                <div class="treat-card">
+                                    <label class="form-label">Your Email</label>
 
-                    <div class="treat-image">
-                        <img src="images\Strawberry cake.png" alt="Strawberry Cake">
-                    </div>
+                                    <input type="email" class="form-control" placeholder="Enter your email" required>
 
-                    <div class="treat-info">
+                                </div>
 
-                        <span class="product-category">CAKES</span>
-
-                        <h5>Strawberry Dream</h5>
-
-                        <p>
-                            Soft vanilla cake with fresh strawberries.
-                        </p>
-
-                        <div class="product-bottom">
-                            <h6>Rs. 2,800</h6>
-
-                            <button class="cart-btn">Add to Cart +</button>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
+                            </div>
 
 
-            <!-- Product 3 -->
-            <div class="col-lg-3 col-md-6">
+                            <div class="mb-3">
 
-                <div class="treat-card">
+                                <label class="form-label">Subject</label>
 
-                    <div class="treat-image">
-                        <img src="images\chocolate cupcake.png" alt="Chocolate Cupcakes">
-                    </div>
+                                <input type="text" class="form-control" placeholder="Enter subject" required>
 
-                    <div class="treat-info">
-
-                        <span class="product-category">CUPCAKES</span>
-
-                        <h5>Chocolate Cupcakes</h5>
-
-                        <p>
-                            Delicious mini treats with chocolate cream.
-                        </p>
-
-                        <div class="product-bottom">
-                            <h6>Rs. 1,200</h6>
-
-                            <button class="cart-btn">Add to Cart +</button>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
+                            </div>
 
 
-            <!-- Product 4 -->
-            <div class="col-lg-3 col-md-6">
+                            <div class="mb-3">
 
-                <div class="treat-card">
+                                <label class="form-label">Your Message</label>
 
-                    <div class="treat-image">
-                        <img src="images\Sweet Dessert Box.jpg" alt="Sweet Dessert">
-                    </div>
+                                <textarea class="form-control" rows="5" placeholder="Write your message..." required></textarea>
 
-                    <div class="treat-info">
+                            </div>
 
-                        <span class="product-category">DESSERTS</span>
 
-                        <h5>Sweet Dessert Box</h5>
+                            <button type="submit" class="main-btn">
+                                Send Message
+                                <i class="fa-solid fa-paper-plane ms-2"></i>
+                            </button>
 
-                        <p>
-                            A delightful collection of sweet treats.
-                        </p>
+                            <p id="formMessage" class="mt-3 text-success" style="display: none;">
+                                Thank you! Your message has been received.
+                            </p>
 
-                        <div class="product-bottom">
-                            <h6>Rs. 1,800</h6>
-
-                            <button class="cart-btn">Add to Cart +</button>
-                        </div>
+                        </form>
 
                     </div>
 
@@ -970,27 +1174,277 @@
 
         </div>
 
+    </section>
 
-        <!-- View All Button -->
-        <div class="text-center view-treats">
 
-            <a href="#" class="view-all-btn">
-                View All Treats →
-            </a>
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer-section">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <!-- About Footer -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <img src="images/Logo.png" alt="The Cake Story Logo" class="footer-logo">
+
+                    <p>
+                        Bringing sweetness to your special moments.
+                        At The Cake Story, every cake is freshly baked
+                        with love, passion and care.
+                    </p>
+
+                    <div class="social-icons mt-4">
+
+                        <a href="#" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                        <a href="#" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="#" aria-label="Pinterest">
+                            <i class="fa-brands fa-pinterest-p"></i>
+                        </a>
+
+                        <a href="#" aria-label="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Quick Links -->
+
+                <div class="col-lg-2 col-md-6">
+
+                    <h5>Quick Links</h5>
+
+                    <ul class="footer-links">
+
+                        <li><a href="#home">Home</a></li>
+
+                        <li><a href="#about">Our Story</a></li>
+
+                        <li><a href="#treats">Our Treats</a></li>
+
+                        <li><a href="#celebrations">Celebrations</a></li>
+
+                        <li><a href="#contact">Contact</a></li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Our Treats -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <h5>Our Treats</h5>
+
+                    <ul class="footer-links">
+
+                        <li><a href="#treats">Chocolate Cakes</a></li>
+
+                        <li><a href="#treats">Strawberry Cakes</a></li>
+
+                        <li><a href="#treats">Cupcakes</a></li>
+
+                        <li><a href="#treats">Dessert Boxes</a></li>
+
+                        <li><a href="#treats">Custom Cakes</a></li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Contact Info -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <h5>Contact Us</h5>
+
+                    <p>
+                        <i class="fa-solid fa-location-dot me-2"></i>
+                        Lahore, Pakistan
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-phone me-2"></i>
+                        +92 300 0000000
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-envelope me-2"></i>
+                        hello@thecakestory.com
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Copyright -->
+
+            <div class="footer-bottom">
+
+                <p class="mb-0">
+                    &copy; 2026 The Cake Story. All Rights Reserved.
+                    Made with <i class="fa-solid fa-heart text-danger"></i> for sweet moments.
+                </p>
+
+            </div>
 
         </div>
 
-    </div>
-
-</section>
+    </footer>
 
 
-    
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        // PRODUCT FILTER FUNCTION
+
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const productItems = document.querySelectorAll(".product-item");
+        const noResults = document.getElementById("noResults");
+
+        filterButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                filterButtons.forEach(function(btn) {
+                    btn.classList.remove("active");
+                });
+
+                button.classList.add("active");
+
+                const category = button.getAttribute("data-filter");
+
+                let visibleCount = 0;
+
+                productItems.forEach(function(item) {
+
+                    const itemCategory = item.getAttribute("data-category");
+
+                    if (category === "all" || category === itemCategory) {
+
+                        item.style.display = "block";
+                        visibleCount++;
+
+                    } else {
+
+                        item.style.display = "none";
+
+                    }
+
+                });
+
+                noResults.style.display = visibleCount === 0 ? "block" : "none";
+
+            });
+
+        });
 
 
-    <!-- Bootstrap JavaScript -->
+        // PRODUCT SEARCH FUNCTION
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js">
+        const searchInput = document.getElementById("searchInput");
+        const searchBtn = document.getElementById("searchBtn");
+
+        function runSearch() {
+
+            const searchValue = searchInput.value.toLowerCase().trim();
+
+            let visibleCount = 0;
+
+            filterButtons.forEach(function(btn) {
+                btn.classList.remove("active");
+            });
+
+            document.querySelector('[data-filter="all"]').classList.add("active");
+
+            productItems.forEach(function(item) {
+
+                const productName = item.innerText.toLowerCase();
+
+                if (productName.includes(searchValue)) {
+
+                    item.style.display = "block";
+                    visibleCount++;
+
+                } else {
+
+                    item.style.display = "none";
+
+                }
+
+            });
+
+            noResults.style.display = visibleCount === 0 ? "block" : "none";
+
+            document.getElementById("treats").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+        searchBtn.addEventListener("click", runSearch);
+
+        searchInput.addEventListener("keypress", function(event) {
+
+            if (event.key === "Enter") {
+                runSearch();
+            }
+
+        });
+
+
+        // CONTACT FORM DEMO FUNCTION
+
+        const contactForm = document.getElementById("contactForm");
+        const formMessage = document.getElementById("formMessage");
+
+        contactForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            formMessage.style.display = "block";
+
+            contactForm.reset();
+
+        });
+
+
+        // ACTIVE NAVIGATION LINK
+
+        const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
+
+        navLinks.forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                navLinks.forEach(function(navLink) {
+                    navLink.classList.remove("active");
+                });
+
+                link.classList.add("active");
+
+            });
+
+        });
+
     </script>
 
 </body>

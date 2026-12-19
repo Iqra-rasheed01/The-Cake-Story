@@ -1,0 +1,1461 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Treats | The Cake Story</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+
+    <style>
+
+        /* ================= GLOBAL STYLING ================= */
+
+        :root {
+            --cream: #F8F1E7;
+            --light-cream: #FFFCF7;
+            --brown: #4A2C24;
+            --dark-brown: #38251B;
+            --gold: #B88746;
+            --soft-gold: #EAD8BD;
+            --text: #795D50;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--light-cream);
+            color: var(--brown);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .section-label {
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .main-btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 13px 26px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 600;
+            background-color: var(--brown);
+            color: var(--white);
+            border: 1px solid var(--brown);
+            transition: all 0.3s ease;
+        }
+
+        .main-btn:hover {
+            background-color: var(--gold);
+            border-color: var(--gold);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+
+        /* ================= PAGE BANNER ================= */
+
+        .page-banner {
+            background-color: var(--cream);
+            padding: 75px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-banner h1 {
+            color: var(--dark-brown);
+            font-size: clamp(36px, 5vw, 54px);
+            font-weight: 600;
+            margin: 14px 0;
+        }
+
+        .page-banner h1 span {
+            color: var(--gold);
+        }
+
+        .page-banner p {
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb-text {
+            margin-top: 18px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .breadcrumb-text a {
+            color: var(--text);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .breadcrumb-text a:hover {
+            color: var(--gold);
+        }
+
+        .breadcrumb-text i {
+            color: var(--gold);
+            margin: 0 8px;
+            font-size: 9px;
+        }
+
+
+        /* ================= TREATS SECTION ================= */
+
+        .treats-section {
+            padding: 70px 0 85px;
+        }
+
+
+        /* Search Toolbar */
+
+        .treats-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            margin-bottom: 26px;
+        }
+
+        .treats-search {
+            display: flex;
+            align-items: center;
+            flex: 1 1 300px;
+            max-width: 460px;
+            background-color: var(--white);
+            border: 1px solid #E9DFD1;
+            border-radius: 7px;
+            padding: 6px 6px 6px 14px;
+            box-shadow: 0 5px 18px rgba(74, 44, 36, 0.06);
+        }
+
+        .treats-search i {
+            color: var(--gold);
+        }
+
+        .treats-search input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 10px 12px;
+            font-size: 13px;
+            color: var(--brown);
+        }
+
+        .treats-sort {
+            border: 1px solid #E9DFD1;
+            border-radius: 7px;
+            padding: 12px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--brown);
+            background-color: var(--white);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .treats-sort:focus {
+            border-color: var(--gold);
+        }
+
+
+        /* Category Filters */
+
+        .treats-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .filter-btn {
+            background-color: transparent;
+            color: var(--brown);
+            border: 1px solid #E9DFD1;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .filter-btn i {
+            color: var(--gold);
+            margin-right: 6px;
+            transition: 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--brown);
+            color: var(--white);
+            border-color: var(--brown);
+        }
+
+        .filter-btn:hover i,
+        .filter-btn.active i {
+            color: var(--soft-gold);
+        }
+
+
+        /* Result Count */
+
+        .result-count {
+            color: var(--text);
+            font-size: 13px;
+            margin-bottom: 26px;
+        }
+
+        .result-count strong {
+            color: var(--brown);
+        }
+
+
+        /* ================= PRODUCT CARDS ================= */
+
+        .product-item {
+            transition: 0.3s ease;
+        }
+
+        .treat-card {
+            height: 100%;
+            background-color: var(--white);
+            border: 1px solid #F0E8DE;
+            border-radius: 9px;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .treat-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 25px rgba(74, 44, 36, 0.10);
+        }
+
+        .treat-image {
+            height: 230px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .treat-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .treat-card:hover .treat-image img {
+            transform: scale(1.06);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background-color: var(--soft-gold);
+            color: var(--brown);
+            padding: 6px 12px;
+            font-size: 10px;
+            font-weight: 700;
+            border-radius: 3px;
+        }
+
+        .treat-info {
+            padding: 20px 17px;
+        }
+
+        .product-category {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .treat-info h5 {
+            color: var(--dark-brown);
+            font-size: 19px;
+            margin: 9px 0;
+        }
+
+        .treat-info p {
+            color: #88796D;
+            font-size: 12px;
+            line-height: 1.7;
+            min-height: 42px;
+            margin: 0;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .product-bottom h6 {
+            color: var(--brown);
+            font-size: 15px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .cart-btn {
+            background-color: var(--brown);
+            color: var(--white);
+            border: none;
+            padding: 9px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .cart-btn:hover {
+            background-color: var(--gold);
+        }
+
+
+        /* ================= NO RESULTS ================= */
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 60px 0;
+            color: var(--text);
+        }
+
+        .no-results i {
+            font-size: 42px;
+            color: var(--soft-gold);
+            margin-bottom: 14px;
+        }
+
+        .no-results h5 {
+            color: var(--dark-brown);
+            font-size: 23px;
+        }
+
+
+        /* ================= CUSTOM ORDER ================= */
+
+        .custom-order {
+            background-color: var(--brown);
+            padding: 65px 0;
+            text-align: center;
+        }
+
+        .custom-order h2 {
+            color: var(--white);
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .custom-order p {
+            color: var(--soft-gold);
+            font-size: 14px;
+            max-width: 520px;
+            margin: 0 auto 26px;
+            line-height: 1.8;
+        }
+
+        .custom-order .main-btn {
+            background-color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .custom-order .main-btn:hover {
+            background-color: var(--white);
+            color: var(--brown);
+            border-color: var(--white);
+        }
+
+
+        /* ================= CART TOAST ================= */
+
+        .cart-toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 2000;
+            background-color: var(--dark-brown);
+            color: var(--white);
+            padding: 14px 22px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 8px 25px rgba(74, 44, 36, 0.25);
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: 0.3s ease;
+        }
+
+        .cart-toast i {
+            color: var(--gold);
+            margin-right: 8px;
+        }
+
+        .cart-toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* ================= RESPONSIVE DESIGN ================= */
+
+        @media (max-width: 991px) {
+
+            .treat-image {
+                height: 220px;
+            }
+
+            .treat-info {
+                padding: 18px 14px;
+            }
+
+        }
+
+        @media (max-width: 576px) {
+
+            .page-banner {
+                padding: 50px 0;
+            }
+
+            .treats-section {
+                padding: 50px 0 60px;
+            }
+
+            .treats-toolbar {
+                flex-direction: column;
+            }
+
+            .treats-search {
+                max-width: 100%;
+            }
+
+            .treats-sort {
+                width: 100%;
+            }
+
+            .treats-filters {
+                gap: 8px;
+            }
+
+            .filter-btn {
+                padding: 8px 14px;
+                font-size: 11px;
+            }
+
+            .treat-image {
+                height: 230px;
+            }
+
+            .custom-order h2 {
+                font-size: 27px;
+            }
+
+            .cart-toast {
+                left: 15px;
+                right: 15px;
+                bottom: 15px;
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= PAGE BANNER ================= -->
+
+    <section class="page-banner">
+
+        <div class="container">
+
+            <span class="section-label">
+                ✦ OUR COLLECTION ✦
+            </span>
+
+            <h1>
+                Our Sweet <span>Treats</span>
+            </h1>
+
+            <p>
+                Freshly baked cakes, cupcakes, desserts and cookies,
+                made with quality ingredients and a lot of love.
+                Pick your favourite!
+            </p>
+
+            <div class="breadcrumb-text">
+
+                <a href="index.html">Home</a>
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+                Our Treats
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= TREATS SECTION ================= -->
+
+    <section class="treats-section">
+
+        <div class="container">
+
+
+            <!-- Search and Sort -->
+
+            <div class="treats-toolbar">
+
+                <div class="treats-search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="treatSearch"
+                        placeholder="Search your favourite treat..."
+                        aria-label="Search treats">
+
+                </div>
+
+
+                <select class="treats-sort" id="treatSort" aria-label="Sort treats">
+
+                    <option value="default">Sort: Default</option>
+
+                    <option value="low">Price: Low to High</option>
+
+                    <option value="high">Price: High to Low</option>
+
+                    <option value="az">Name: A to Z</option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- Category Filters -->
+
+            <div class="treats-filters">
+
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fa-solid fa-border-all"></i>
+                    All Treats
+                </button>
+
+                <button class="filter-btn" data-filter="cakes">
+                    <i class="fa-solid fa-cake-candles"></i>
+                    Cakes
+                </button>
+
+                <button class="filter-btn" data-filter="cupcakes">
+                    <i class="fa-solid fa-mug-hot"></i>
+                    Cupcakes
+                </button>
+
+                <button class="filter-btn" data-filter="desserts">
+                    <i class="fa-solid fa-ice-cream"></i>
+                    Desserts
+                </button>
+
+                <button class="filter-btn" data-filter="cookies">
+                    <i class="fa-solid fa-cookie-bite"></i>
+                    Cookies
+                </button>
+
+            </div>
+
+
+
+            <!-- Result Count -->
+
+            <p class="result-count">
+
+                Showing <strong id="resultCount">12</strong> treats
+
+            </p>
+
+
+
+            <!-- Product Grid -->
+
+            <div class="row g-4" id="productGrid">
+
+
+                <!-- PRODUCT 1 -->
+
+                <div class="col-lg-3 col-md-6 product-item"
+                    data-category="cakes"
+                    data-price="2500"
+                    data-name="Chocolate Delight">
+
+                    <div class="treat-card">
+
+                        <div class="treat-image">
+
+                            <img src="images/images.jfif" alt="Chocolate Delight">
+
+                            <span class="product-tag">Bestseller</span>
+
+                        </div>
+
+                        <div class="treat-info">
+
+                            <span class="product-category">CAKES</span>
+
+                            <h5>Chocolate Delight</h5>
+
+                            <p>
+                                Rich chocolate layers with creamy frosting.
+                            </p>
+
+                            <div class="product-bottom">
+
+                                <h6>Rs. 2,500</h6>
+
+                                <button class="cart-btn">
+                                    Add to Cart +
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PRODUCT 2 -->
+
+                <div class="col-lg-3 col-md-6 product-item"
+                    data-category="cakes"
+                    data-price="2800"
+                    data-name="Strawberry Dream">
+
+                    <div class="treat-card">
+
+                        <div class="treat-image">
+
+                            <img src="images/Strawberry cake.png" alt="Strawberry Dream">
+
+                        </div>
+
+                        <div class="treat-info">
+
+                            <span class="product-category">CAKES</span>
+
+                            <h5>Strawberry Dream</h5>
+
+                            <p>
+                                Soft vanilla cake with fresh strawberries.
+                            </p>
+
+                            <div class="product-bottom">
+
+                                <h6>Rs. 2,800</h6>
+
+                                <button class="cart-btn">
+                                    Add to Cart +
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PRODUCT 3 -->
+
+                <div class="col-lg-3 col-md-6 product-item"
+                    data-category="cakes"
+                    data-price="3200"
+                    data-name="Red Velvet Love">
+
+                    <div class="treat-card">
+
+                        <div class="treat-image">
+
+                            <img src="images/red-velvet.jpg" alt="Red Velvet Love">
+
+                            <span class="product-tag">New</span>
+
+                        </div>
+
+                        <div class="treat-info">
+
+                            <span class="product-category">CAKES</span>
+
+                            <h5>Red Velvet Love</h5>
+
+                            <p>
+                                Velvety red layers with cream cheese frosting.
+                            </p>
+
+                            <div class="product-bottom">
+
+                                <h6>Rs. 3,200</h6>
+
+                                <button class="cart-btn">
+                                    Add to Cart +
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PRODUCT 4 -->
+
+                <div class="col-lg-3 col-md-6 product-item"
+                    data-category="cakes"
+                    data-price="3000"
+                    data-name="Vanilla Cloud">
+
+                    <div class="treat-card">
+
+                        <div class="treat-image">
+
+                            <img src="images/vanilla-cake.jpg" alt="Vanilla Cloud">
+
+                        </div>
+
+                        <div class="treat-info">
+
+                            <span class="product-category">CAKES</span>
+
+                            <h5>Vanilla Cloud</h5>
+
+                            <p>
+                                Light and fluffy vanilla sponge with buttercream.
+                            </p>
+
+                            <div class="product-bottom">
+
+                                <h6>Rs. 3,000</h6>
+
+                                <button class="cart-btn">
+                                    Add to Cart +
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PRODUCT 5 -->
+
+                <div class="col-lg-3 col-md-6 product-item"
+                    data-category="cupcakes"
+                    data-price="1200"
+                    data-name="Chocolate Cupcakes">
+
+                    <div class="treat-card">
+
+                        <div class="treat-image">
+
+                            <img src="images/chocolate cupcake.png" alt="Chocolate Cupcakes">
+
+                            <span class="product-tag">Popular</span>
+
+                        </div>
+
+                        <div class="treat-info">
+
+                            <span class="product-category">CUPCAKES</span>
+
+                            <h5>Chocolate Cupcakes</h5>
+
+                            <p>
+                                Delicious mini treats with chocolate cream.
+                            </p>
+
+                            <div class="product-bottom">
+
+                                <h6>Rs. 1,200</h6>
+
+                                <button class="cart-btn">
+                                    Add to Cart +
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PRODUCT 6 -->
+
+                <div class="col-lg-3 col-md-6 product-item"
+                    data-category="cupcakes"
+                    data-price="1300"
+                    data-name="Vanilla Berry Cupcakes">
+
+                    <div class="treat-card">
+
+                        <div class="treat-image">
+
+                            <img src="images/vanilla-cupcake.jpg" alt="Vanilla Berry Cupcakes">
+
+                        </div>
+
+                        <div class="treat-info">
+
+                            <span class="product-category">CUPCAKES</span>
+
+                            <h5>Vanilla Berry Cupcakes</h5>
+
+                            <p>
+                                Vanilla cupcakes topped with berry frosting.
+                            </p>
+
+                            <div class="product-bottom">
+
+                                <h6>Rs. 1,300</h6>
+
+                                <button class="cart-btn">
+                                    Add to Cart +
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PRODUCT 7 -->
+
+                <div class="col-lg-3 col-md-6 product-item"
+                    data-category="cupcakes"
+                    data-price="1400"
+                    data-name="Caramel Crunch Cupcakes">
+
+                    <div class="treat-card">
+
+                        <div class="treat-image">
+
+                            <img src="images/caramel-cupcake.jpg" alt="Caramel Crunch Cupcakes">
+
+                        </div>
+
+                        <div class="treat-info">
+
+                            <span class="product-category">CUPCAKES</span>
+
+                            <h5>Caramel Crunch Cupcakes</h5>
+
+                            <p>
+                                Soft cupcakes with salted caramel drizzle.
+                            </p>
+
+                            <div class="product-bottom">
+
+                                <h6>Rs. 1,400</h6>
+
+                                <button class="cart-btn">
+                                    Add to Cart +
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PRODUCT 8 -->
+
+                <div class="col-lg-3 col-md-6 product-item"
+                    data-category="desserts"
+                    data-price="1800"
+                    data-name="Sweet Dessert Box">
+
+                    <div class="treat-card">
+
+                        <div class="treat-image">
+
+                            <img src="images/Sweet Dessert Box.jpg" alt="Sweet Dessert Box">
+
+                        </div>
+
+                        <div class="treat-info">
+
+                            <span class="product-category">DESSERTS</span>
+
+                            <h5>Sweet Dessert Box</h5>
+
+                            <p>
+                                A delightful collection of sweet treats.
+                            </p>
+
+                            <div class="product-bottom">
+
+                                <h6>Rs. 1,800</h6>
+
+                                <button class="cart-btn">
+                                    Add to Cart +
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PRODUCT 9 -->
+
+                <div class="col-lg-3 col-md-6 product-item"
+                    data-category="desserts"
+                    data-price="1500"
+                    data-name="Chocolate Brownies">
+
+                    <div class="treat-card">
+
+                        <div class="treat-image">
+
+                            <img src="images/brownies.jpg" alt="Chocolate Brownies">
+
+                            <span class="product-tag">Bestseller</span>
+
+                        </div>
+
+                        <div class="treat-info">
+
+                            <span class="product-category">DESSERTS</span>
+
+                            <h5>Chocolate Brownies</h5>
+
+                            <p>
+                                Fudgy brownies with a crackly chocolate top.
+                            </p>
+
+                            <div class="product-bottom">
+
+                                <h6>Rs. 1,500</h6>
+
+                                <button class="cart-btn">
+                                    Add to Cart +
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PRODUCT 10 -->
+
+                <div class="col-lg-3 col-md-6 product-item"
+                    data-category="desserts"
+                    data-price="900"
+                    data-name="Creamy Cheesecake Slice">
+
+                    <div class="treat-card">
+
+                        <div class="treat-image">
+
+                            <img src="images/cheesecake.jpg" alt="Creamy Cheesecake Slice">
+
+                        </div>
+
+                        <div class="treat-info">
+
+                            <span class="product-category">DESSERTS</span>
+
+                            <h5>Creamy Cheesecake Slice</h5>
+
+                            <p>
+                                Smooth baked cheesecake on a buttery base.
+                            </p>
+
+                            <div class="product-bottom">
+
+                                <h6>Rs. 900</h6>
+
+                                <button class="cart-btn">
+                                    Add to Cart +
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PRODUCT 11 -->
+
+                <div class="col-lg-3 col-md-6 product-item"
+                    data-category="cookies"
+                    data-price="1000"
+                    data-name="Choco Chip Cookies">
+
+                    <div class="treat-card">
+
+                        <div class="treat-image">
+
+                            <img src="images/choco-chip-cookies.jpg" alt="Choco Chip Cookies">
+
+                            <span class="product-tag">Fresh</span>
+
+                        </div>
+
+                        <div class="treat-info">
+
+                            <span class="product-category">COOKIES</span>
+
+                            <h5>Choco Chip Cookies</h5>
+
+                            <p>
+                                Golden cookies loaded with chocolate chips.
+                            </p>
+
+                            <div class="product-bottom">
+
+                                <h6>Rs. 1,000</h6>
+
+                                <button class="cart-btn">
+                                    Add to Cart +
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PRODUCT 12 -->
+
+                <div class="col-lg-3 col-md-6 product-item"
+                    data-category="cookies"
+                    data-price="1100"
+                    data-name="Butter Cookies Box">
+
+                    <div class="treat-card">
+
+                        <div class="treat-image">
+
+                            <img src="images/butter-cookies.jpg" alt="Butter Cookies Box">
+
+                        </div>
+
+                        <div class="treat-info">
+
+                            <span class="product-category">COOKIES</span>
+
+                            <h5>Butter Cookies Box</h5>
+
+                            <p>
+                                Crisp, melt-in-your-mouth butter cookies.
+                            </p>
+
+                            <div class="product-bottom">
+
+                                <h6>Rs. 1,100</h6>
+
+                                <button class="cart-btn">
+                                    Add to Cart +
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- No Results -->
+
+            <div class="no-results" id="noResults">
+
+                <i class="fa-regular fa-face-frown"></i>
+
+                <h5>No Treats Found</h5>
+
+                <p>
+                    Try another name or choose a different category.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= CUSTOM ORDER BANNER ================= -->
+
+    <section class="custom-order">
+
+        <div class="container">
+
+            <h2>Want Something Special?</h2>
+
+            <p>
+                We make custom cakes for birthdays, weddings and every
+                celebration. Tell us your idea and we will bake it.
+            </p>
+
+            <a href="contact.html" class="main-btn">
+
+                <i class="fa-solid fa-cake-candles me-2"></i>
+
+                Order a Custom Cake
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= CART TOAST ================= -->
+
+    <div class="cart-toast" id="cartToast">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastText">
+            Added to cart
+        </span>
+
+    </div>
+
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <script>
+
+        // GET HTML ELEMENTS
+
+        const grid = document.getElementById("productGrid");
+
+        const items = Array.from(
+            document.querySelectorAll(".product-item")
+        );
+
+        const filterBtns = document.querySelectorAll(".filter-btn");
+
+        const searchInput = document.getElementById("treatSearch");
+
+        const sortSelect = document.getElementById("treatSort");
+
+        const resultCount = document.getElementById("resultCount");
+
+        const noResults = document.getElementById("noResults");
+
+
+        let activeFilter = "all";
+
+
+        // APPLY CATEGORY AND SEARCH FILTERS
+
+        function applyFilters() {
+
+            const searchValue = searchInput.value.toLowerCase().trim();
+
+            let visibleCount = 0;
+
+            items.forEach(function(item) {
+
+                const category = item.dataset.category;
+
+                const productName = item.dataset.name.toLowerCase();
+
+                const productDescription = item.querySelector(".treat-info p").textContent.toLowerCase();
+
+                const matchCategory =
+                    activeFilter === "all" || category === activeFilter;
+
+                const matchSearch =
+                    productName.includes(searchValue) ||
+                    productDescription.includes(searchValue);
+
+                if (matchCategory && matchSearch) {
+
+                    item.style.display = "";
+
+                    visibleCount++;
+
+                } else {
+
+                    item.style.display = "none";
+
+                }
+
+            });
+
+
+            // UPDATE RESULT COUNT
+
+            resultCount.textContent = visibleCount;
+
+
+            // SHOW OR HIDE NO RESULTS MESSAGE
+
+            noResults.style.display =
+                visibleCount === 0 ? "block" : "none";
+
+        }
+
+
+
+        // CATEGORY FILTER BUTTONS
+
+        filterBtns.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                filterBtns.forEach(function(btn) {
+
+                    btn.classList.remove("active");
+
+                });
+
+                button.classList.add("active");
+
+                activeFilter = button.dataset.filter;
+
+                applyFilters();
+
+            });
+
+        });
+
+
+
+        // LIVE SEARCH
+
+        searchInput.addEventListener("input", function() {
+
+            applyFilters();
+
+        });
+
+
+
+        // SORT PRODUCTS
+
+        function applySort() {
+
+            const sortValue = sortSelect.value;
+
+            const sortedItems = items.slice();
+
+
+            if (sortValue === "low") {
+
+                sortedItems.sort(function(a, b) {
+
+                    return Number(a.dataset.price) - Number(b.dataset.price);
+
+                });
+
+            }
+
+
+            else if (sortValue === "high") {
+
+                sortedItems.sort(function(a, b) {
+
+                    return Number(b.dataset.price) - Number(a.dataset.price);
+
+                });
+
+            }
+
+
+            else if (sortValue === "az") {
+
+                sortedItems.sort(function(a, b) {
+
+                    return a.dataset.name.localeCompare(b.dataset.name);
+
+                });
+
+            }
+
+
+            else {
+
+                sortedItems.sort(function(a, b) {
+
+                    return items.indexOf(a) - items.indexOf(b);
+
+                });
+
+            }
+
+
+            sortedItems.forEach(function(item) {
+
+                grid.appendChild(item);
+
+            });
+
+
+            applyFilters();
+
+        }
+
+
+        sortSelect.addEventListener("change", applySort);
+
+
+
+        // ADD TO CART NOTIFICATION
+
+        const toast = document.getElementById("cartToast");
+
+        const toastText = document.getElementById("toastText");
+
+        let toastTimer;
+
+
+        document.querySelectorAll(".cart-btn").forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                const productName = button
+                    .closest(".treat-info")
+                    .querySelector("h5")
+                    .textContent;
+
+                toastText.textContent = productName + " added to cart";
+
+                toast.classList.add("show");
+
+
+                clearTimeout(toastTimer);
+
+
+                toastTimer = setTimeout(function() {
+
+                    toast.classList.remove("show");
+
+                }, 2500);
+
+            });
+
+        });
+
+
+
+        // INITIALIZE PRODUCT COUNT
+
+        applyFilters();
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Story | The Cake Story</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* ===== GLOBAL STYLING ===== */
+
+        :root {
+            --cream: #F8F1E7;
+            --light-cream: #FFFCF7;
+            --brown: #4A2C24;
+            --dark-brown: #38251B;
+            --gold: #B88746;
+            --soft-gold: #EAD8BD;
+            --text: #795D50;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--light-cream);
+            color: var(--brown);
+            overflow-x: hidden;
+        }
+
+        .section-label {
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-brown);
+            font-size: 42px;
+            font-weight: 600;
+            margin: 15px 0;
+        }
+
+        .section-heading {
+            max-width: 650px;
+            margin: 0 auto 50px;
+        }
+
+        .section-heading p {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .main-btn,
+        .secondary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            padding: 14px 27px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .main-btn {
+            background-color: var(--brown);
+            color: var(--white);
+            border: 1px solid var(--brown);
+        }
+
+        .main-btn:hover {
+            background-color: var(--gold);
+            border-color: var(--gold);
+            color: var(--white);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(184, 135, 70, 0.2);
+        }
+
+        .secondary-btn {
+            color: var(--brown);
+            border: 1px solid var(--brown);
+        }
+
+        .secondary-btn:hover {
+            background-color: var(--brown);
+            color: var(--white);
+            transform: translateY(-4px);
+        }
+
+
+        /* ===== PAGE BANNER ===== */
+
+        .page-banner {
+            background-color: var(--cream);
+            padding: 95px 15px 85px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-banner::before {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border: 1px solid rgba(184, 135, 70, 0.25);
+            border-radius: 50%;
+            top: -100px;
+            left: -70px;
+        }
+
+        .page-banner::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border: 1px solid rgba(184, 135, 70, 0.25);
+            border-radius: 50%;
+            bottom: -90px;
+            right: -40px;
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-banner h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-brown);
+            font-size: clamp(40px, 6vw, 65px);
+            font-weight: 600;
+            margin: 18px 0;
+        }
+
+        .page-banner h1 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .page-banner p {
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb-text {
+            margin-top: 25px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .breadcrumb-text a {
+            color: var(--brown);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .breadcrumb-text a:hover {
+            color: var(--gold);
+        }
+
+        .breadcrumb-text i {
+            color: var(--gold);
+            margin: 0 8px;
+            font-size: 10px;
+        }
+
+
+        /* ===== INTRO SECTION ===== */
+
+        .intro-section {
+            padding: 100px 0;
+        }
+
+        .intro-image {
+            position: relative;
+            padding: 0 25px 25px 0;
+        }
+
+        .intro-image::before {
+            content: "";
+            position: absolute;
+            width: 75%;
+            height: 85%;
+            background-color: var(--soft-gold);
+            bottom: 0;
+            left: 0;
+            border-radius: 12px;
+        }
+
+        .intro-image img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(74, 44, 36, 0.14);
+        }
+
+        .experience-badge {
+            position: absolute;
+            z-index: 2;
+            bottom: 45px;
+            right: 0;
+            background-color: var(--gold);
+            color: var(--white);
+            padding: 20px 25px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(74, 44, 36, 0.2);
+        }
+
+        .experience-badge strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            line-height: 1;
+        }
+
+        .experience-badge span {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .intro-content {
+            padding-left: 30px;
+        }
+
+        .intro-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            color: var(--dark-brown);
+            line-height: 1.3;
+            margin: 15px 0 20px;
+        }
+
+        .intro-content h2 span {
+            color: var(--gold);
+        }
+
+        .intro-content p {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 2;
+            margin-bottom: 15px;
+        }
+
+        .intro-points {
+            list-style: none;
+            margin: 25px 0 30px;
+            padding: 0;
+        }
+
+        .intro-points li {
+            color: var(--brown);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .intro-points i {
+            color: var(--gold);
+            font-size: 17px;
+            margin-right: 12px;
+        }
+
+
+        /* ===== STATS SECTION ===== */
+
+        .stats-section {
+            background-color: var(--dark-brown);
+            padding: 65px 0;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 25px 10px;
+            border-right: 1px solid rgba(255, 255, 255, 0.12);
+            transition: 0.3s;
+        }
+
+        .stat-box:last-child {
+            border-right: none;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-box i {
+            color: var(--gold);
+            font-size: 30px;
+            margin-bottom: 17px;
+        }
+
+        .stat-box h3 {
+            color: var(--white);
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        .stat-box p {
+            color: var(--soft-gold);
+            font-size: 13px;
+            margin: 0;
+        }
+
+
+        /* ===== OUR VALUES ===== */
+
+        .values-section {
+            padding: 100px 0;
+            background-color: var(--cream);
+        }
+
+        .value-card {
+            background-color: var(--light-cream);
+            padding: 40px 28px;
+            text-align: center;
+            border-radius: 12px;
+            height: 100%;
+            border: 1px solid rgba(184, 135, 70, 0.15);
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            background-color: var(--gold);
+            top: 0;
+            left: 0;
+            transform: scaleX(0);
+            transition: 0.3s;
+        }
+
+        .value-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(74, 44, 36, 0.10);
+        }
+
+        .value-icon {
+            width: 75px;
+            height: 75px;
+            background-color: var(--soft-gold);
+            color: var(--brown);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 27px;
+            margin: 0 auto 25px;
+            transition: 0.3s;
+        }
+
+        .value-card:hover .value-icon {
+            background-color: var(--gold);
+            color: var(--white);
+            transform: rotateY(180deg);
+        }
+
+        .value-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--dark-brown);
+            margin-bottom: 15px;
+        }
+
+        .value-card p {
+            color: var(--text);
+            font-size: 13px;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+
+        /* ===== BAKING PROCESS ===== */
+
+        .process-section {
+            padding: 100px 0;
+            background-color: var(--light-cream);
+        }
+
+        .process-image {
+            position: relative;
+        }
+
+        .process-image img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(74, 44, 36, 0.12);
+        }
+
+        .process-image-badge {
+            position: absolute;
+            bottom: 25px;
+            left: 25px;
+            background-color: var(--light-cream);
+            color: var(--brown);
+            padding: 15px 22px;
+            border-radius: 6px;
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .process-content {
+            padding-left: 35px;
+        }
+
+        .process-content .section-title {
+            font-size: 39px;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .process-intro {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .process-step {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 27px;
+        }
+
+        .step-number {
+            min-width: 48px;
+            height: 48px;
+            background-color: var(--soft-gold);
+            color: var(--brown);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .process-step:hover .step-number {
+            background-color: var(--gold);
+            color: var(--white);
+        }
+
+        .step-content h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-brown);
+            font-size: 20px;
+            margin-bottom: 7px;
+        }
+
+        .step-content p {
+            color: var(--text);
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+
+        /* ===== QUOTE SECTION ===== */
+
+        .quote-section {
+            background-color: var(--cream);
+            padding: 85px 15px;
+            text-align: center;
+            position: relative;
+        }
+
+        .quote-icon {
+            color: var(--gold);
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .quote-section h2 {
+            max-width: 850px;
+            margin: 0 auto 25px;
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            line-height: 1.6;
+            color: var(--dark-brown);
+        }
+
+        .quote-section p {
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+
+        /* ===== CTA SECTION ===== */
+
+        .story-cta {
+            padding: 90px 15px;
+            text-align: center;
+            background-color: var(--light-cream);
+        }
+
+        .cta-box {
+            background-color: var(--cream);
+            border-radius: 15px;
+            padding: 65px 25px;
+            border: 1px solid rgba(184, 135, 70, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border: 1px solid rgba(184, 135, 70, 0.3);
+            border-radius: 50%;
+            top: -100px;
+            left: -60px;
+        }
+
+        .cta-box::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border: 1px solid rgba(184, 135, 70, 0.3);
+            border-radius: 50%;
+            bottom: -110px;
+            right: -60px;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .story-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            color: var(--dark-brown);
+            margin: 15px 0;
+        }
+
+        .story-cta p {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 620px;
+            margin: 0 auto 28px;
+        }
+
+
+        /* ===== RESPONSIVE DESIGN ===== */
+
+        @media (max-width: 991px) {
+
+            .intro-content {
+                padding-left: 0;
+                margin-top: 45px;
+            }
+
+            .process-content {
+                padding-left: 0;
+                margin-top: 45px;
+            }
+
+            .stat-box {
+                border: none;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            .page-banner {
+                padding: 70px 15px;
+            }
+
+            .section-title {
+                font-size: 33px;
+            }
+
+            .intro-section,
+            .values-section,
+            .process-section {
+                padding: 65px 0;
+            }
+
+            .intro-image {
+                padding-right: 15px;
+            }
+
+            .intro-image img {
+                height: 350px;
+            }
+
+            .experience-badge {
+                right: 0;
+                bottom: 35px;
+                padding: 15px 18px;
+            }
+
+            .intro-content h2 {
+                font-size: 34px;
+            }
+
+            .stat-box h3 {
+                font-size: 30px;
+            }
+
+            .value-card {
+                padding: 30px 20px;
+            }
+
+            .process-image img {
+                height: 340px;
+            }
+
+            .process-content .section-title {
+                font-size: 33px;
+            }
+
+            .quote-section {
+                padding: 65px 15px;
+            }
+
+            .quote-section h2 {
+                font-size: 25px;
+            }
+
+            .story-cta {
+                padding: 65px 15px;
+            }
+
+            .cta-box {
+                padding: 50px 20px;
+            }
+
+            .story-cta h2 {
+                font-size: 30px;
+            }
+
+        }
+
+        @media (max-width: 420px) {
+
+            .intro-content h2 {
+                font-size: 29px;
+            }
+
+            .main-btn,
+            .secondary-btn {
+                padding: 12px 17px;
+                font-size: 12px;
+            }
+
+            .experience-badge strong {
+                font-size: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- ===== PAGE BANNER ===== -->
+
+    <section class="page-banner">
+
+        <div class="container banner-content">
+
+            <span class="section-label">
+                A LITTLE ABOUT US
+            </span>
+
+            <h1>
+                Our Sweet <span>Story</span>
+            </h1>
+
+            <p>
+                Every cake has a story, and ours is filled with passion,
+                creativity, and a love for making life's moments sweeter.
+                Discover the people and passion behind every delicious bite.
+            </p>
+
+            <div class="breadcrumb-text">
+
+                <a href="index.html">Home</a>
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+                Our Story
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== INTRO SECTION ===== -->
+
+    <section class="intro-section">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-6">
+
+                    <div class="intro-image">
+
+                        <img src="images\img1.JPG" alt="Beautifully prepared bakery cakes">
+
+                        <div class="experience-badge">
+
+                            <strong>100%</strong>
+
+                            <span>MADE WITH LOVE</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-6">
+
+                    <div class="intro-content">
+
+                        <span class="section-label">
+                            WHO WE ARE
+                        </span>
+
+                        <h2>
+                            Baking Happiness, <span>One Cake</span> At A Time
+                        </h2>
+
+                        <p>
+                            Welcome to The Cake Story, where every treat is
+                            created with love, care, and creativity. We believe
+                            that a cake is more than just a dessert; it is a
+                            beautiful part of life's special moments.
+                        </p>
+
+                        <p>
+                            From birthdays and celebrations to simple family
+                            gatherings, our goal is to make every occasion
+                            memorable with delicious and beautifully prepared
+                            treats.
+                        </p>
+
+                        <ul class="intro-points">
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Freshly prepared delicious treats
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Quality ingredients in every recipe
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Beautiful designs for special moments
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Made with passion and dedication
+                            </li>
+
+                        </ul>
+
+                        <a href="our-treats.html" class="main-btn">
+
+                            Explore Our Treats
+
+                            <i class="fa-solid fa-arrow-right ms-2"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== STATS SECTION ===== -->
+
+    <section class="stats-section">
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="stat-box">
+
+                        <i class="fa-solid fa-cake-candles"></i>
+
+                        <h3>50+</h3>
+
+                        <p>Delicious Treats</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="stat-box">
+
+                        <i class="fa-solid fa-heart"></i>
+
+                        <h3>100%</h3>
+
+                        <p>Made With Love</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="stat-box">
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <h3>5 Star</h3>
+
+                        <p>Sweet Experience</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="stat-box">
+
+                        <i class="fa-solid fa-gift"></i>
+
+                        <h3>Every</h3>
+
+                        <p>Moment Celebrated</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== OUR VALUES ===== -->
+
+    <section class="values-section">
+
+        <div class="container">
+
+            <div class="section-heading text-center">
+
+                <span class="section-label">
+                    WHAT MAKES US SPECIAL
+                </span>
+
+                <h2 class="section-title">
+                    Our Sweet Values
+                </h2>
+
+                <p>
+                    Everything we create is guided by the values that make
+                    our bakery special and every experience memorable.
+                    We put care into every detail.
+                </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="value-card">
+
+                        <div class="value-icon">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+
+                        <h4>Quality Ingredients</h4>
+
+                        <p>
+                            We focus on using carefully selected ingredients
+                            to create delicious treats with wonderful taste
+                            and freshness.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="value-card">
+
+                        <div class="value-icon">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+
+                        <h4>Made With Love</h4>
+
+                        <p>
+                            Every dessert is prepared with passion, attention
+                            to detail, and a special touch of love.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="value-card">
+
+                        <div class="value-icon">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+
+                        <h4>Creative Designs</h4>
+
+                        <p>
+                            We love turning simple ideas into beautiful cake
+                            designs that make celebrations extra special.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== BAKING PROCESS ===== -->
+
+    <section class="process-section">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-6">
+
+                    <div class="process-image">
+
+                        <img src="images\img1.JPG" alt="Fresh cake preparation and baking">
+
+                        <div class="process-image-badge">
+
+                            <i class="fa-solid fa-heart me-2"></i>
+
+                            Baked With Love
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-6">
+
+                    <div class="process-content">
+
+                        <span class="section-label">
+                            FROM OUR KITCHEN
+                        </span>
+
+                        <h2 class="section-title">
+                            The Love Behind Every Bite
+                        </h2>
+
+                        <p class="process-intro">
+                            Creating something delicious takes time, care,
+                            and attention. We follow a thoughtful process
+                            to make every treat special.
+                        </p>
+
+
+                        <div class="process-step">
+
+                            <div class="step-number">
+                                01
+                            </div>
+
+                            <div class="step-content">
+
+                                <h4>Fresh Ingredients</h4>
+
+                                <p>
+                                    We carefully select ingredients for
+                                    delicious and satisfying results.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="process-step">
+
+                            <div class="step-number">
+                                02
+                            </div>
+
+                            <div class="step-content">
+
+                                <h4>Careful Preparation</h4>
+
+                                <p>
+                                    Every recipe is prepared with attention
+                                    and care to create the perfect treat.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="process-step">
+
+                            <div class="step-number">
+                                03
+                            </div>
+
+                            <div class="step-content">
+
+                                <h4>Beautiful Finishing</h4>
+
+                                <p>
+                                    We add creative decorations and finishing
+                                    touches to make every order beautiful.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="process-step">
+
+                            <div class="step-number">
+                                04
+                            </div>
+
+                            <div class="step-content">
+
+                                <h4>Ready To Enjoy</h4>
+
+                                <p>
+                                    Your delicious treat is ready to make
+                                    your special moments even sweeter.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== QUOTE SECTION ===== -->
+
+    <section class="quote-section">
+
+        <div class="container">
+
+            <div class="quote-icon">
+
+                <i class="fa-solid fa-quote-left"></i>
+
+            </div>
+
+            <h2>
+                "A party without cake is just a meeting.
+                We believe every beautiful moment deserves something sweet."
+            </h2>
+
+            <p>
+                THE CAKE STORY
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===== CTA SECTION ===== -->
+
+    <section class="story-cta">
+
+        <div class="container">
+
+            <div class="cta-box">
+
+                <div class="cta-content">
+
+                    <span class="section-label">
+                        MAKE YOUR MOMENTS SWEETER
+                    </span>
+
+                    <h2>
+                        Let's Create Something Sweet Together!
+                    </h2>
+
+                    <p>
+                        Whether it's a birthday, wedding, anniversary, or just a
+                        sweet craving, we are here to make your moments special.
+                        Discover our delicious treats today.
+                    </p>
+
+                    <a href="our-treats.html" class="main-btn me-2 mb-2">
+
+                        Explore Our Treats
+
+                        <i class="fa-solid fa-arrow-right ms-2"></i>
+
+                    </a>
+
+                    <a href="contact.html" class="secondary-btn mb-2">
+
+                        Contact Us
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
